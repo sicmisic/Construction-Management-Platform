@@ -1,0 +1,225 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Welcome back! Here's what's happening with your projects.</p>
+  </div>
+
+  <div *ngIf="loading" class="loading-skeleton">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3,4]"></div>
+  </div>
+
+  <div *ngIf="!loading" class="dashboard-content">
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card stat-primary">
+        <div class="stat-icon">🏗️</div>
+        <div class="stat-info">
+          <h3>{{ stats.totalProjects }}</h3>
+          <p>Total Projects</p>
+        </div>
+        <div class="stat-trend">+12%</div>
+      </div>
+
+      <div class="stat-card stat-success">
+        <div class="stat-icon">✓</div>
+        <div class="stat-info">
+          <h3>{{ stats.activeProjects }}</h3>
+          <p>Active Projects</p>
+        </div>
+        <div class="stat-trend">+8%</div>
+      </div>
+
+      <div class="stat-card stat-warning">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-info">
+          <h3>{{ stats.delayedProjects }}</h3>
+          <p>Delayed Projects</p>
+        </div>
+        <div class="stat-trend">-3%</div>
+      </div>
+
+      <div class="stat-card stat-info">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-info">
+          <h3>{{ stats.completedProjects }}</h3>
+          <p>Completed</p>
+        </div>
+        <div class="stat-trend">+15%</div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="main-grid">
+      <!-- Active Projects -->
+      <div class="card projects-card">
+        <div class="card-header">
+          <h2>Active Projects</h2>
+          <a routerLink="/projects" class="view-all">View All →</a>
+        </div>
+        <div class="card-content">
+          <div *ngIf="projects.length === 0" class="empty-state">
+            No active projects
+          </div>
+
+          <div class="project-list">
+            <div
+              *ngFor="let project of projects.slice(0, 5)"
+              class="project-item"
+              [routerLink]="['/projects', project.id]"
+            >
+              <div class="project-image">
+                <img [src]="project.imageUrl" [alt]="project.name" />
+              </div>
+              <div class="project-info">
+                <h3>{{ project.name }}</h3>
+                <p class="project-location">📍 {{ project.location }}</p>
+                <div class="project-meta">
+                  <span class="badge" [ngClass]="getStatusClass(project.status)">
+                    {{ getStatusLabel(project.status) }}
+                  </span>
+                  <span class="project-dates">
+                    {{ formatDate(project.startDate) }} - {{ formatDate(project.endDate) }}
+                  </span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" [style.width.%]="project.progress"></div>
+                </div>
+                <div class="progress-label">{{ project.progress }}% Complete</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Feed -->
+      <div class="card activity-card">
+        <div class="card-header">
+          <h2>Live Activity Feed</h2>
+          <span class="live-indicator">● Live</span>
+        </div>
+        <div class="card-content">
+          <div class="activity-list">
+            <div *ngFor="let activity of activityFeed" class="activity-item">
+              <div class="activity-icon">
+                <span class="material-icon">{{ activity.icon }}</span>
+              </div>
+              <div class="activity-details">
+                <p class="activity-message">{{ activity.message }}</p>
+                <span class="activity-time">{{ formatTime(activity.timestamp) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="bottom-grid">
+      <!-- Overall Progress -->
+      <div class="card progress-card">
+        <div class="card-header">
+          <h2>Overall Progress</h2>
+        </div>
+        <div class="card-content">
+          <div class="circular-progress">
+            <svg viewBox="0 0 200 200">
+              <circle
+                cx="100"
+                cy="100"
+                r="85"
+                fill="none"
+                stroke="#e5e7eb"
+                stroke-width="20"
+              />
+              <circle
+                cx="100"
+                cy="100"
+                r="85"
+                fill="none"
+                stroke="url(#gradient)"
+                stroke-width="20"
+                stroke-linecap="round"
+                [attr.stroke-dasharray]="534"
+                [attr.stroke-dashoffset]="534 - (534 * stats.overallProgress) / 100"
+                transform="rotate(-90 100 100)"
+              />
+              <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="progress-value">
+              <h3>{{ stats.overallProgress }}%</h3>
+              <p>Complete</p>
+            </div>
+          </div>
+
+          <div class="progress-stats">
+            <div class="progress-stat-item">
+              <span class="stat-value">{{ stats.totalTasks }}</span>
+              <span class="stat-label">Total Tasks</span>
+            </div>
+            <div class="progress-stat-item">
+              <span class="stat-value">{{ stats.activeTasks }}</span>
+              <span class="stat-label">In Progress</span>
+            </div>
+            <div class="progress-stat-item">
+              <span class="stat-value">{{ stats.completedTasks }}</span>
+              <span class="stat-label">Completed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="card quick-stats-card">
+        <div class="card-header">
+          <h2>Quick Stats</h2>
+        </div>
+        <div class="card-content">
+          <div class="quick-stat-item">
+            <div class="quick-stat-label">
+              <span class="stat-icon">💰</span>
+              <span>Total Budget</span>
+            </div>
+            <div class="quick-stat-value">
+              {{ formatCurrency(getTotalBudget()) }}
+            </div>
+          </div>
+
+          <div class="quick-stat-item">
+            <div class="quick-stat-label">
+              <span class="stat-icon">💸</span>
+              <span>Budget Used</span>
+            </div>
+            <div class="quick-stat-value">
+              {{ formatCurrency(getTotalBudgetUsed()) }}
+            </div>
+          </div>
+
+          <div class="quick-stat-item">
+            <div class="quick-stat-label">
+              <span class="stat-icon">📊</span>
+              <span>Budget Efficiency</span>
+            </div>
+            <div class="quick-stat-value">
+              {{ getBudgetEfficiency() }}%
+            </div>
+          </div>
+
+          <div class="quick-stat-item">
+            <div class="quick-stat-label">
+              <span class="stat-icon">⏱️</span>
+              <span>Avg. Completion</span>
+            </div>
+            <div class="quick-stat-value">
+              {{ stats.overallProgress }}%
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
