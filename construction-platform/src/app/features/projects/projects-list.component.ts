@@ -41,15 +41,14 @@ import { Project } from '../../core/models/project.model';
           </select>
         </div>
         <div class="view-toggle">
-          <button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">📊</button>
-          <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">📋</button>
+          <button [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">Grid</button>
+          <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">List</button>
         </div>
       </div>
 
       <div *ngIf="loading" class="loading">Loading projects...</div>
 
       <div *ngIf="!loading && filteredProjects.length === 0" class="empty-state">
-        <div class="empty-icon">🏗️</div>
         <h3>No projects found</h3>
         <p>Start by creating your first project</p>
       </div>
@@ -64,7 +63,7 @@ import { Project } from '../../core/models/project.model';
           </div>
           <div class="project-content" [routerLink]="['/projects', project.id]">
             <h3>{{ project.name }}</h3>
-            <p class="project-location">📍 {{ project.location }}</p>
+            <p class="project-location">{{ project.location }}</p>
             <p class="project-description">{{ project.description }}</p>
 
             <div class="project-stats">
@@ -83,14 +82,13 @@ import { Project } from '../../core/models/project.model';
                 <span class="budget-value">{{ formatCurrency(project.budget) }}</span>
               </div>
               <div class="timeline">
-                <span class="timeline-icon">📅</span>
-                <span class="timeline-text">{{ formatDate(project.endDate) }}</span>
+                <span class="timeline-text">Due: {{ formatDate(project.endDate) }}</span>
               </div>
             </div>
           </div>
           <div class="project-actions">
-            <button class="btn-icon btn-edit" (click)="editProject(project)" title="Edit">✏️</button>
-            <button class="btn-icon btn-delete" (click)="deleteProject(project)" title="Delete">🗑️</button>
+            <button class="btn-icon btn-edit" (click)="editProject(project)" title="Edit">Edit</button>
+            <button class="btn-icon btn-delete" (click)="deleteProject(project)" title="Delete">Delete</button>
           </div>
         </div>
       </div>

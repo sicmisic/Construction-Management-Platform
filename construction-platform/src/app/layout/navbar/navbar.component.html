@@ -1,0 +1,56 @@
+<nav class="navbar">
+  <div class="search-container">
+    <span class="search-icon">Search</span>
+    <input
+      type="text"
+      placeholder="Search projects, tasks, resources..."
+      [(ngModel)]="searchQuery"
+      (input)="onSearch()"
+      class="search-input"
+    />
+  </div>
+
+  <div class="navbar-actions">
+    <div class="notification-container">
+      <button class="icon-btn" (click)="toggleNotifications()">
+        <span class="icon">N</span>
+        <span *ngIf="unreadCount > 0" class="badge">{{ unreadCount }}</span>
+      </button>
+
+      <div *ngIf="showNotifications" class="notifications-panel">
+        <div class="panel-header">
+          <h3>Notifications</h3>
+          <button *ngIf="unreadCount > 0" (click)="markAllRead()" class="mark-read-btn">
+            Mark all read
+          </button>
+        </div>
+
+        <div class="notifications-list">
+          <div *ngIf="notifications.length === 0" class="empty-state">
+            No notifications
+          </div>
+
+          <div
+            *ngFor="let notification of notifications"
+            class="notification-item"
+            [class.unread]="!notification.read"
+            (click)="markAsRead(notification)"
+          >
+            <span class="notification-icon" [class]="'type-' + notification.type">
+              {{ getNotificationIcon(notification.type) }}
+            </span>
+            <div class="notification-content">
+              <p class="notification-message">{{ notification.message }}</p>
+              <span class="notification-time">{{ formatTime(notification.timestamp) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="current-time">
+      <span class="time-icon">Time</span>
+      <span class="time-text">{{ currentTime }}</span>
+    </div>
+  </div>
+</nav>

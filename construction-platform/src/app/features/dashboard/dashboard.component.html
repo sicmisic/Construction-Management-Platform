@@ -11,40 +11,32 @@
   <div *ngIf="!loading" class="dashboard-content">
     <!-- Stats Cards -->
     <div class="stats-grid">
-      <div class="stat-card stat-primary">
-        <div class="stat-icon">🏗️</div>
-        <div class="stat-info">
-          <h3>{{ stats.totalProjects }}</h3>
-          <p>Total Projects</p>
+      <div class="stat-card">
+        <div class="stat-content">
+          <div class="stat-label">Total Projects</div>
+          <div class="stat-value">{{ stats.totalProjects }}</div>
         </div>
-        <div class="stat-trend">+12%</div>
       </div>
 
-      <div class="stat-card stat-success">
-        <div class="stat-icon">✓</div>
-        <div class="stat-info">
-          <h3>{{ stats.activeProjects }}</h3>
-          <p>Active Projects</p>
+      <div class="stat-card">
+        <div class="stat-content">
+          <div class="stat-label">Active Projects</div>
+          <div class="stat-value">{{ stats.activeProjects }}</div>
         </div>
-        <div class="stat-trend">+8%</div>
       </div>
 
-      <div class="stat-card stat-warning">
-        <div class="stat-icon">⚠️</div>
-        <div class="stat-info">
-          <h3>{{ stats.delayedProjects }}</h3>
-          <p>Delayed Projects</p>
+      <div class="stat-card">
+        <div class="stat-content">
+          <div class="stat-label">Delayed Projects</div>
+          <div class="stat-value stat-value-warning">{{ stats.delayedProjects }}</div>
         </div>
-        <div class="stat-trend">-3%</div>
       </div>
 
-      <div class="stat-card stat-info">
-        <div class="stat-icon">🎯</div>
-        <div class="stat-info">
-          <h3>{{ stats.completedProjects }}</h3>
-          <p>Completed</p>
+      <div class="stat-card">
+        <div class="stat-content">
+          <div class="stat-label">Completed</div>
+          <div class="stat-value stat-value-success">{{ stats.completedProjects }}</div>
         </div>
-        <div class="stat-trend">+15%</div>
       </div>
     </div>
 
@@ -72,7 +64,7 @@
               </div>
               <div class="project-info">
                 <h3>{{ project.name }}</h3>
-                <p class="project-location">📍 {{ project.location }}</p>
+                <p class="project-location">{{ project.location }}</p>
                 <div class="project-meta">
                   <span class="badge" [ngClass]="getStatusClass(project.status)">
                     {{ getStatusLabel(project.status) }}
@@ -136,19 +128,13 @@
                 cy="100"
                 r="85"
                 fill="none"
-                stroke="url(#gradient)"
+                stroke="#2563EB"
                 stroke-width="20"
                 stroke-linecap="round"
                 [attr.stroke-dasharray]="534"
                 [attr.stroke-dashoffset]="534 - (534 * stats.overallProgress) / 100"
                 transform="rotate(-90 100 100)"
               />
-              <defs>
-                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-                  <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
-                </linearGradient>
-              </defs>
             </svg>
             <div class="progress-value">
               <h3>{{ stats.overallProgress }}%</h3>
@@ -181,7 +167,6 @@
         <div class="card-content">
           <div class="quick-stat-item">
             <div class="quick-stat-label">
-              <span class="stat-icon">💰</span>
               <span>Total Budget</span>
             </div>
             <div class="quick-stat-value">
@@ -191,7 +176,6 @@
 
           <div class="quick-stat-item">
             <div class="quick-stat-label">
-              <span class="stat-icon">💸</span>
               <span>Budget Used</span>
             </div>
             <div class="quick-stat-value">
@@ -201,7 +185,6 @@
 
           <div class="quick-stat-item">
             <div class="quick-stat-label">
-              <span class="stat-icon">📊</span>
               <span>Budget Efficiency</span>
             </div>
             <div class="quick-stat-value">
@@ -211,7 +194,6 @@
 
           <div class="quick-stat-item">
             <div class="quick-stat-label">
-              <span class="stat-icon">⏱️</span>
               <span>Avg. Completion</span>
             </div>
             <div class="quick-stat-value">

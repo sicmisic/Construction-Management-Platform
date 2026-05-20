@@ -1,0 +1,54 @@
+<aside class="sidebar" [class.collapsed]="collapsed">
+  <div class="sidebar-header">
+    <span class="logo">CM</span>
+    <h2 *ngIf="!collapsed">ConstrMgr</h2>
+    <button class="toggle-btn" (click)="toggleSidebar()">
+      {{ collapsed ? '→' : '←' }}
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span class="icon">D</span>
+      <span *ngIf="!collapsed" class="label">Dashboard</span>
+    </a>
+    <a routerLink="/projects" routerLinkActive="active" class="nav-item">
+      <span class="icon">P</span>
+      <span *ngIf="!collapsed" class="label">Projects</span>
+    </a>
+    <a routerLink="/tasks" routerLinkActive="active" class="nav-item">
+      <span class="icon">T</span>
+      <span *ngIf="!collapsed" class="label">Tasks</span>
+    </a>
+    <a routerLink="/resources" routerLinkActive="active" class="nav-item">
+      <span class="icon">R</span>
+      <span *ngIf="!collapsed" class="label">Resources</span>
+    </a>
+    <a routerLink="/schedule" routerLinkActive="active" class="nav-item">
+      <span class="icon">S</span>
+      <span *ngIf="!collapsed" class="label">Schedule</span>
+    </a>
+    <a routerLink="/analytics" routerLinkActive="active" class="nav-item">
+      <span class="icon">A</span>
+      <span *ngIf="!collapsed" class="label">Analytics</span>
+    </a>
+    <a routerLink="/settings" routerLinkActive="active" class="nav-item">
+      <span class="icon">C</span>
+      <span *ngIf="!collapsed" class="label">Settings</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info" *ngIf="currentUser">
+      <div class="avatar">{{ currentUser.name.charAt(0) }}</div>
+      <div *ngIf="!collapsed" class="user-details">
+        <div class="user-name">{{ currentUser.name }}</div>
+        <div class="user-role">{{ formatRole(currentUser.role) }}</div>
+      </div>
+    </div>
+    <button class="logout-btn" (click)="logout()" [title]="collapsed ? 'Logout' : ''">
+      <span class="icon">Exit</span>
+      <span *ngIf="!collapsed">Logout</span>
+    </button>
+  </div>
+</aside>

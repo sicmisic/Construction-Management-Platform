@@ -46,10 +46,10 @@ import { Task } from '../../core/models/task.model';
           <div class="task-meta">
             <span class="badge" [ngClass]="'status-' + task.status">{{ formatStatus(task.status) }}</span>
             <span class="badge priority-{{ task.priority }}">{{ task.priority }}</span>
-            <span class="assignee">👤 {{ task.assignedToName }}</span>
+            <span class="assignee">{{ task.assignedToName }}</span>
           </div>
           <div class="task-actions">
-            <button class="btn-icon btn-delete" (click)="deleteTask(task)" title="Delete">🗑️</button>
+            <button class="btn-icon btn-delete" (click)="deleteTask(task)" title="Delete">Delete</button>
           </div>
         </div>
       </div>
