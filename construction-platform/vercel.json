@@ -1,13 +1,11 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/construction-platform/browser",
-  "devCommand": "npm run start",
+  "outputDirectory": "dist/construction-platform",
   "installCommand": "npm install",
-  "framework": null,
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ],
   "headers": [
