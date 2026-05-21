@@ -4,27 +4,32 @@
 /* Professional Color System */
 :root {
   /* Base (Light Mode) */
-  --bg-primary: #F7F8FA;
+  --bg-primary: #F8F9FA;
   --bg-surface: #FFFFFF;
-  --bg-surface-2: #F3F4F6;
-  --border: #E5E7EB;
-  --border-light: #F3F4F6;
+  --bg-surface-2: #F1F3F5;
+  --border: #DEE2E6;
+  --border-light: #E9ECEF;
 
   /* Text */
-  --text-primary: #111827;
-  --text-secondary: #6B7280;
-  --text-tertiary: #9CA3AF;
+  --text-primary: #212529;
+  --text-secondary: #6C757D;
+  --text-tertiary: #ADB5BD;
 
-  /* Primary (ONLY ONE) */
-  --primary: #2563EB;
-  --primary-hover: #1D4ED8;
-  --primary-light: #DBEAFE;
+  /* Primary */
+  --primary: #0D6EFD;
+  --primary-hover: #0B5ED7;
+  --primary-light: #CFE2FF;
+  --primary-dark: #084298;
 
-  /* Semantic (functional only) */
-  --success: #22C55E;
-  --warning: #F59E0B;
-  --danger: #EF4444;
-  --info: #38BDF8;
+  /* Semantic */
+  --success: #198754;
+  --success-light: #D1E7DD;
+  --warning: #FFC107;
+  --warning-light: #FFF3CD;
+  --danger: #DC3545;
+  --danger-light: #F8D7DA;
+  --info: #0DCAF0;
+  --info-light: #CFF4FC;
 
   /* Spacing System */
   --spacing-xs: 4px;
@@ -40,9 +45,49 @@
   --radius-md: 8px;
   --radius-lg: 12px;
 
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
   /* Transitions */
   --transition-fast: 150ms ease;
   --transition-base: 200ms ease;
+}
+
+/* Dark Theme */
+body.dark-theme {
+  --bg-primary: #1A1D21;
+  --bg-surface: #212529;
+  --bg-surface-2: #2C3034;
+  --border: #3A3F47;
+  --border-light: #495057;
+
+  /* Text */
+  --text-primary: #F8F9FA;
+  --text-secondary: #ADB5BD;
+  --text-tertiary: #6C757D;
+
+  /* Primary */
+  --primary: #3D8BFD;
+  --primary-hover: #5A9EFF;
+  --primary-light: #1E3A5F;
+  --primary-dark: #5A9EFF;
+
+  /* Semantic */
+  --success: #28A745;
+  --success-light: #1B4D2A;
+  --warning: #FFC107;
+  --warning-light: #4D3E0F;
+  --danger: #DC3545;
+  --danger-light: #4D1F24;
+  --info: #17A2B8;
+  --info-light: #0E3E47;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -115,17 +160,20 @@ html, body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--bg-surface-2);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: var(--border);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--text-tertiary);
 }
+
+/* Import Shared Component Styles */
+@import './app/shared-components.scss';
 
 /* Utility Classes */
 .text-center {
@@ -154,4 +202,17 @@ html, body {
 
 .mb-3 {
   margin-bottom: 24px;
+}
+
+.search-input,
+.filter-select {
+background: var(--bg-surface);
+border: 1px solid var(--border);
+border-radius: var(--radius-md);
+padding: 10px 12px;
+font-size: 14px;
+color: var(--text-primary);
+transition: all 0.2s ease;
+outline: none;
+width: 100%;
 }

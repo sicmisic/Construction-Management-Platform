@@ -30,8 +30,8 @@ export class RealtimeSimulationService implements OnDestroy {
   constructor(private mockDb: MockDatabaseService) {}
 
   startSimulation(): void {
-    // Update every 10 seconds
-    this.updateInterval$ = interval(10000).subscribe(() => {
+    // Update every 30 seconds
+    this.updateInterval$ = interval(30000).subscribe(() => {
       this.simulateUpdate();
     });
   }
@@ -80,7 +80,7 @@ export class RealtimeSimulationService implements OnDestroy {
     }
 
     // Randomly add activity feed item
-    if (Math.random() > 0.6) {
+    if (Math.random() > 0.8) {
       const projects = this.mockDb.getProjects();
       if (projects.length > 0) {
         const project = projects[Math.floor(Math.random() * projects.length)];
@@ -99,7 +99,7 @@ export class RealtimeSimulationService implements OnDestroy {
     }
 
     // Randomly add notification (less frequently)
-    if (Math.random() > 0.85) {
+    if (Math.random() > 0.95) {
       const notificationTypes: Array<'info' | 'success' | 'warning'> = ['info', 'success', 'warning'];
       const type = notificationTypes[Math.floor(Math.random() * notificationTypes.length)];
 

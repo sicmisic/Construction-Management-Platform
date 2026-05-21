@@ -32,102 +32,76 @@ import { Project } from '../../core/models/project.model';
   `,
   styles: [`
     .schedule-page {
-      animation: fadeIn 0.5s;
+      padding: 0;
 
       h1 {
-        margin: 0 0 8px 0;
-        font-size: 32px;
-        font-weight: 700;
-        color: #1e2a38;
+        margin: 0 0 var(--spacing-sm) 0;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--text-primary);
       }
 
       .subtitle {
-        margin: 0 0 32px 0;
-        color: #6b7280;
+        margin: 0 0 var(--spacing-2xl) 0;
+        color: var(--text-secondary);
       }
 
       .timeline {
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: var(--spacing-lg);
       }
 
       .timeline-item {
-        background: white;
-        padding: 24px;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        padding: var(--spacing-xl);
+        border-radius: var(--radius-lg);
         display: grid;
         grid-template-columns: 250px 1fr auto;
-        gap: 24px;
+        gap: var(--spacing-xl);
         align-items: center;
+        transition: box-shadow var(--transition-base);
+
+        &:hover {
+          box-shadow: var(--shadow-sm);
+        }
 
         .timeline-info {
           h3 {
-            margin: 0 0 4px 0;
-            font-size: 18px;
-            color: #1e2a38;
+            margin: 0 0 var(--spacing-xs) 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
           }
 
           p {
             margin: 0;
             font-size: 14px;
-            color: #6b7280;
+            color: var(--text-secondary);
           }
         }
 
         .timeline-bar {
-          height: 40px;
-          background: #e5e7eb;
-          border-radius: 8px;
+          height: 36px;
+          background: var(--border);
+          border-radius: var(--radius-md);
           overflow: hidden;
           position: relative;
 
           .bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, #667eea, #764ba2);
+            background: var(--primary);
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            padding-right: 12px;
+            padding-right: var(--spacing-md);
             color: white;
             font-weight: 600;
-            font-size: 14px;
-          }
-        }
-
-        .status-badge {
-          padding: 8px 16px;
-          border-radius: 20px;
-          font-size: 13px;
-          font-weight: 600;
-
-          &.status-planning {
-            background: #dbeafe;
-            color: #1e40af;
-          }
-
-          &.status-active {
-            background: #d1fae5;
-            color: #065f46;
-          }
-
-          &.status-delayed {
-            background: #fed7aa;
-            color: #92400e;
-          }
-
-          &.status-completed {
-            background: #e0e7ff;
-            color: #3730a3;
+            font-size: 13px;
           }
         }
       }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
     }
 
     @media (max-width: 768px) {

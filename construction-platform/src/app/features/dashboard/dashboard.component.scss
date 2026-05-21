@@ -4,6 +4,9 @@
 
 .dashboard-header {
   margin-bottom: var(--spacing-2xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
 
   h1 {
     margin: 0 0 var(--spacing-sm) 0;
@@ -16,6 +19,30 @@
     margin: 0;
     color: var(--text-secondary);
     font-size: 14px;
+  }
+
+  .theme-toggle {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    padding: 0;
+
+    &:hover {
+      background: var(--bg-surface-2);
+      border-color: var(--primary);
+    }
+
+    .material-icons {
+      font-size: 20px;
+      color: var(--text-primary);
+    }
   }
 }
 
@@ -271,6 +298,7 @@
     font-size: 16px;
     flex-shrink: 0;
     font-weight: 600;
+    overflow-x: clip;
   }
 
   .activity-details {

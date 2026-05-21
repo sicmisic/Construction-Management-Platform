@@ -1,7 +1,12 @@
 <div class="dashboard">
   <div class="dashboard-header">
-    <h1>Dashboard</h1>
-    <p class="subtitle">Welcome back! Here's what's happening with your projects.</p>
+    <div>
+      <h1>Dashboard</h1>
+      <p class="subtitle">Welcome back! Here's what's happening with your projects.</p>
+    </div>
+    <button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="(isDarkTheme$ | async) ? 'Switch to light mode' : 'Switch to dark mode'">
+      <span class="material-icons">{{ (isDarkTheme$ | async) ? 'light_mode' : 'dark_mode' }}</span>
+    </button>
   </div>
 
   <div *ngIf="loading" class="loading-skeleton">
@@ -93,7 +98,7 @@
           <div class="activity-list">
             <div *ngFor="let activity of activityFeed" class="activity-item">
               <div class="activity-icon">
-                <span class="material-icon">{{ activity.icon }}</span>
+                <span class="material-icons">{{ activity.icon }}</span>
               </div>
               <div class="activity-details">
                 <p class="activity-message">{{ activity.message }}</p>

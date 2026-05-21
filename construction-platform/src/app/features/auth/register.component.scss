@@ -56,7 +56,7 @@
 }
 
 .error-message {
-  background: #FEE2E2;
+  background: var(--danger-light);
   color: var(--danger);
   padding: var(--spacing-md);
   border-radius: var(--radius-md);

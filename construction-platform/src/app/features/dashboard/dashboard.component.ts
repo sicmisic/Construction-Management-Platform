@@ -1,9 +1,10 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Subscription, Observable } from 'rxjs';
 import { FakeApiService } from '../../core/services/fake-api.service';
 import { RealtimeSimulationService } from '../../core/services/realtime-simulation.service';
+import { ThemeService } from '../../core/services/theme.service';
 import { Project } from '../../core/models/project.model';
 import { Task } from '../../core/models/task.model';
 import { ActivityFeedItem } from '../../core/models/notification.model';
@@ -20,6 +21,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   projects: Project[] = [];
   tasks: Task[] = [];
   activityFeed: ActivityFeedItem[] = [];
+  isDarkTheme$: Observable<boolean>;
 
   stats = {
     totalProjects: 0,
@@ -36,8 +38,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   constructor(
     private fakeApi: FakeApiService,
-    private realtimeService: RealtimeSimulationService
-  ) {}
+    private realtimeService: RealtimeSimulationService,
+    private themeService: ThemeService
+  ) {
+    this.isDarkTheme$ = this.themeService.isDarkTheme$;
+  }
 
   ngOnInit(): void {
     this.loadDashboardData();
@@ -168,5 +173,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const used = this.getTotalBudgetUsed();
     if (total === 0) return '0.0';
     return ((used / total) * 100).toFixed(1);
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
   }
 }

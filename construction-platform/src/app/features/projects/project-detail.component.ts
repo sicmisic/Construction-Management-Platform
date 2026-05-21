@@ -13,10 +13,16 @@ import { Task } from '../../core/models/task.model';
   template: `
     <div class="project-detail" *ngIf="project">
       <div class="project-header">
-        <button routerLink="/projects" class="back-btn">← Back</button>
+        <button routerLink="/projects" class="back-btn">
+          <span class="material-icons">arrow_back</span>
+          Back
+        </button>
         <div class="header-content">
           <h1>{{ project.name }}</h1>
-          <p class="location">📍 {{ project.location }}</p>
+          <p class="location">
+            <span class="material-icons">location_on</span>
+            {{ project.location }}
+          </p>
         </div>
         <span class="status-badge" [ngClass]="'status-' + project.status">
           {{ getStatusLabel(project.status) }}
@@ -91,8 +97,14 @@ import { Task } from '../../core/models/task.model';
                 </div>
                 <p class="task-description">{{ task.description }}</p>
                 <div class="task-meta">
-                  <span class="assignee">👤 {{ task.assignedToName }}</span>
-                  <span class="due-date">📅 {{ formatDate(task.dueDate) }}</span>
+                  <span class="assignee">
+                    <span class="material-icons">person</span>
+                    {{ task.assignedToName }}
+                  </span>
+                  <span class="due-date">
+                    <span class="material-icons">event</span>
+                    {{ formatDate(task.dueDate) }}
+                  </span>
                 </div>
                 <div class="task-progress">
                   <div class="progress-bar-small">
@@ -118,33 +130,35 @@ import { Task } from '../../core/models/task.model';
   `,
   styles: [`
     .project-detail {
-      animation: fadeIn 0.5s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+      padding: 0;
     }
 
     .project-header {
       display: flex;
       align-items: flex-start;
-      gap: 24px;
-      margin-bottom: 32px;
+      gap: var(--spacing-xl);
+      margin-bottom: var(--spacing-2xl);
 
       .back-btn {
-        padding: 10px 20px;
-        background: white;
-        border: 2px solid #e5e7eb;
-        border-radius: 8px;
-        color: #374151;
+        padding: var(--spacing-md) var(--spacing-lg);
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        color: var(--text-primary);
         font-weight: 600;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: all var(--transition-fast);
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+
+        .material-icons {
+          font-size: 18px;
+        }
 
         &:hover {
-          border-color: #667eea;
-          color: #667eea;
+          border-color: var(--primary);
+          color: var(--primary);
         }
       }
 
@@ -152,43 +166,23 @@ import { Task } from '../../core/models/task.model';
         flex: 1;
 
         h1 {
-          margin: 0 0 8px 0;
-          font-size: 32px;
-          font-weight: 700;
-          color: #1e2a38;
+          margin: 0 0 var(--spacing-sm) 0;
+          font-size: 28px;
+          font-weight: 600;
+          color: var(--text-primary);
         }
 
         .location {
           margin: 0;
-          color: #6b7280;
-          font-size: 16px;
-        }
-      }
+          color: var(--text-secondary);
+          font-size: 14px;
+          display: flex;
+          align-items: center;
+          gap: var(--spacing-xs);
 
-      .status-badge {
-        padding: 8px 20px;
-        border-radius: 20px;
-        font-size: 14px;
-        font-weight: 700;
-
-        &.status-planning {
-          background: #dbeafe;
-          color: #1e40af;
-        }
-
-        &.status-active {
-          background: #d1fae5;
-          color: #065f46;
-        }
-
-        &.status-delayed {
-          background: #fed7aa;
-          color: #92400e;
-        }
-
-        &.status-completed {
-          background: #e0e7ff;
-          color: #3730a3;
+          .material-icons {
+            font-size: 18px;
+          }
         }
       }
     }
@@ -196,71 +190,59 @@ import { Task } from '../../core/models/task.model';
     .project-overview {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 24px;
-      margin-bottom: 40px;
+      gap: var(--spacing-xl);
+      margin-bottom: var(--spacing-3xl);
 
       .overview-card {
-        background: white;
-        padding: 24px;
-        border-radius: 16px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        padding: var(--spacing-xl);
+        border-radius: var(--radius-lg);
 
         h3 {
-          margin: 0 0 12px 0;
-          font-size: 14px;
-          color: #6b7280;
+          margin: 0 0 var(--spacing-md) 0;
+          font-size: 12px;
+          color: var(--text-secondary);
           font-weight: 600;
           text-transform: uppercase;
         }
 
         .big-number {
-          font-size: 36px;
-          font-weight: 700;
-          color: #1e2a38;
-          margin-bottom: 12px;
-        }
-
-        .progress-bar {
-          height: 8px;
-          background: #e5e7eb;
-          border-radius: 4px;
-          overflow: hidden;
-
-          .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-          }
+          font-size: 32px;
+          font-weight: 600;
+          color: var(--text-primary);
+          margin-bottom: var(--spacing-md);
         }
 
         .budget-used {
           font-size: 14px;
-          color: #6b7280;
+          color: var(--text-secondary);
         }
 
         .timeline-dates {
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: var(--spacing-md);
 
           .date-item {
             display: flex;
             justify-content: space-between;
 
             .label {
-              color: #6b7280;
+              color: var(--text-secondary);
               font-size: 14px;
             }
 
             .value {
               font-weight: 600;
-              color: #1e2a38;
+              color: var(--text-primary);
             }
           }
         }
 
         .task-breakdown {
           font-size: 14px;
-          color: #10b981;
+          color: var(--success);
           font-weight: 600;
         }
       }
@@ -268,19 +250,19 @@ import { Task } from '../../core/models/task.model';
 
     .kanban-section {
       h2 {
-        margin: 0 0 24px 0;
-        font-size: 24px;
-        font-weight: 700;
-        color: #1e2a38;
+        margin: 0 0 var(--spacing-xl) 0;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--text-primary);
       }
     }
 
     .kanban-board {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
+      gap: var(--spacing-xl);
       overflow-x: auto;
-      padding-bottom: 20px;
+      padding-bottom: var(--spacing-lg);
 
       @media (max-width: 1200px) {
         grid-template-columns: repeat(2, 1fr);
@@ -292,33 +274,35 @@ import { Task } from '../../core/models/task.model';
     }
 
     .kanban-column {
-      background: white;
-      border-radius: 12px;
-      padding: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
       min-width: 280px;
 
       .column-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 16px;
-        padding-bottom: 12px;
-        border-bottom: 2px solid #e5e7eb;
+        margin-bottom: var(--spacing-lg);
+        padding-bottom: var(--spacing-md);
+        border-bottom: 1px solid var(--border);
 
         h3 {
           margin: 0;
-          font-size: 16px;
-          font-weight: 700;
-          color: #1e2a38;
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--text-primary);
+          text-transform: uppercase;
         }
 
         .task-count {
-          background: #f3f4f6;
-          padding: 4px 12px;
-          border-radius: 12px;
-          font-size: 14px;
+          background: var(--bg-surface-2);
+          padding: var(--spacing-xs) var(--spacing-md);
+          border-radius: var(--radius-sm);
+          font-size: 12px;
           font-weight: 600;
-          color: #6b7280;
+          color: var(--text-secondary);
         }
       }
     }
@@ -327,97 +311,107 @@ import { Task } from '../../core/models/task.model';
       min-height: 500px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--spacing-md);
     }
 
     .task-card {
-      background: #f9fafb;
-      border: 2px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 16px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-lg);
       cursor: move;
-      transition: all 0.2s;
+      transition: all var(--transition-base);
 
       &:hover {
-        border-color: #667eea;
-        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        border-color: var(--primary);
+        box-shadow: var(--shadow-sm);
       }
 
       .task-header {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        margin-bottom: 8px;
+        margin-bottom: var(--spacing-sm);
 
         h4 {
           margin: 0;
-          font-size: 15px;
+          font-size: 14px;
           font-weight: 600;
-          color: #1e2a38;
+          color: var(--text-primary);
           flex: 1;
         }
 
         .priority-badge {
-          padding: 4px 8px;
-          border-radius: 8px;
+          padding: var(--spacing-xs) var(--spacing-sm);
+          border-radius: var(--radius-sm);
           font-size: 10px;
-          font-weight: 700;
+          font-weight: 600;
           text-transform: uppercase;
 
           &.priority-low {
-            background: #dbeafe;
-            color: #1e40af;
+            background: var(--primary-light);
+            color: var(--primary-dark);
           }
 
           &.priority-medium {
-            background: #fed7aa;
-            color: #92400e;
+            background: var(--warning-light);
+            color: #856404;
           }
 
           &.priority-high {
-            background: #fecaca;
-            color: #991b1b;
+            background: var(--danger-light);
+            color: var(--danger);
           }
         }
       }
 
       .task-description {
-        margin: 0 0 12px 0;
+        margin: 0 0 var(--spacing-md) 0;
         font-size: 13px;
-        color: #6b7280;
+        color: var(--text-secondary);
         line-height: 1.5;
       }
 
       .task-meta {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 12px;
+        margin-bottom: var(--spacing-md);
         font-size: 12px;
-        color: #9ca3af;
+        color: var(--text-secondary);
+
+        .assignee, .due-date {
+          display: flex;
+          align-items: center;
+          gap: var(--spacing-xs);
+
+          .material-icons {
+            font-size: 14px;
+          }
+        }
       }
 
       .task-progress {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--spacing-sm);
 
         .progress-bar-small {
           flex: 1;
           height: 6px;
-          background: #e5e7eb;
-          border-radius: 3px;
+          background: var(--border);
+          border-radius: var(--radius-sm);
           overflow: hidden;
 
           .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #10b981, #059669);
+            background: var(--success);
           }
         }
 
         .progress-text {
           font-size: 12px;
           font-weight: 600;
-          color: #6b7280;
+          color: var(--text-secondary);
           min-width: 35px;
         }
       }
@@ -425,7 +419,7 @@ import { Task } from '../../core/models/task.model';
 
     .cdk-drag-preview {
       opacity: 0.8;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      box-shadow: var(--shadow-lg);
     }
 
     .cdk-drag-animating {
@@ -437,32 +431,21 @@ import { Task } from '../../core/models/task.model';
     }
 
     .empty-column {
-      padding: 40px 20px;
+      padding: var(--spacing-3xl) var(--spacing-xl);
       text-align: center;
-      color: #9ca3af;
+      color: var(--text-tertiary);
       font-size: 14px;
-      border: 2px dashed #e5e7eb;
-      border-radius: 8px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
     }
 
     .not-found {
       text-align: center;
-      padding: 80px 20px;
+      padding: var(--spacing-3xl) var(--spacing-xl);
 
       h2 {
-        color: #1e2a38;
-        margin-bottom: 24px;
-      }
-
-      .btn-primary {
-        padding: 12px 24px;
-        background: linear-gradient(135deg, #667eea, #764ba2);
-        color: white;
-        border: none;
-        border-radius: 10px;
-        font-size: 15px;
-        font-weight: 600;
-        cursor: pointer;
+        color: var(--text-primary);
+        margin-bottom: var(--spacing-xl);
       }
     }
   `]

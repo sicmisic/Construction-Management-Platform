@@ -27,15 +27,21 @@ import { AuthService } from '../../core/services/auth.service';
             <label>Role</label>
             <input type="text" [value]="formatRole(currentUser?.role || '')" disabled />
           </div>
-          <p class="note">💡 This is a demo. Profile editing is not available.</p>
+          <p class="note">
+            <span class="material-icons">info</span>
+            This is a demo. Profile editing is not available.
+          </p>
         </div>
 
         <div class="settings-card">
           <h2>Preferences</h2>
           <div class="preference-item">
             <div class="preference-info">
-              <h4>Email Notifications</h4>
-              <p>Receive email updates about your projects</p>
+              <span class="material-icons">email</span>
+              <div>
+                <h4>Email Notifications</h4>
+                <p>Receive email updates about your projects</p>
+              </div>
             </div>
             <label class="toggle">
               <input type="checkbox" [(ngModel)]="emailNotifications" />
@@ -45,19 +51,25 @@ import { AuthService } from '../../core/services/auth.service';
 
           <div class="preference-item">
             <div class="preference-info">
-              <h4>Dark Mode</h4>
-              <p>Switch to dark theme</p>
+              <span class="material-icons">{{ darkMode ? 'dark_mode' : 'light_mode' }}</span>
+              <div>
+                <h4>Dark Mode</h4>
+                <p>Switch to dark theme</p>
+              </div>
             </div>
             <label class="toggle">
-              <input type="checkbox" [(ngModel)]="darkMode" />
+              <input type="checkbox" [(ngModel)]="darkMode" (change)="toggleDarkMode()" />
               <span class="slider"></span>
             </label>
           </div>
 
           <div class="preference-item">
             <div class="preference-info">
-              <h4>Weekly Reports</h4>
-              <p>Get weekly project summaries</p>
+              <span class="material-icons">assessment</span>
+              <div>
+                <h4>Weekly Reports</h4>
+                <p>Get weekly project summaries</p>
+              </div>
             </div>
             <label class="toggle">
               <input type="checkbox" [(ngModel)]="weeklyReports" />
@@ -70,6 +82,7 @@ import { AuthService } from '../../core/services/auth.service';
           <h2>Danger Zone</h2>
           <p>These actions cannot be undone</p>
           <button class="btn-danger" (click)="showLogoutConfirm = true">
+            <span class="material-icons">logout</span>
             Logout from Account
           </button>
         </div>
@@ -89,107 +102,127 @@ import { AuthService } from '../../core/services/auth.service';
   `,
   styles: [`
     .settings-page {
-      animation: fadeIn 0.5s;
+      padding: 0;
 
       h1 {
-        margin: 0 0 8px 0;
-        font-size: 32px;
-        font-weight: 700;
-        color: #1e2a38;
+        margin: 0 0 var(--spacing-sm) 0;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--text-primary);
       }
 
       .subtitle {
-        margin: 0 0 32px 0;
-        color: #6b7280;
+        margin: 0 0 var(--spacing-2xl) 0;
+        color: var(--text-secondary);
       }
 
       .settings-grid {
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        gap: var(--spacing-xl);
         max-width: 800px;
       }
 
       .settings-card {
-        background: white;
-        padding: 32px;
-        border-radius: 16px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        padding: var(--spacing-2xl);
+        border-radius: var(--radius-lg);
 
         h2 {
-          margin: 0 0 24px 0;
-          font-size: 20px;
-          font-weight: 700;
-          color: #1e2a38;
+          margin: 0 0 var(--spacing-xl) 0;
+          font-size: 18px;
+          font-weight: 600;
+          color: var(--text-primary);
         }
 
         .form-group {
-          margin-bottom: 20px;
+          margin-bottom: var(--spacing-lg);
 
           label {
             display: block;
-            margin-bottom: 8px;
-            color: #374151;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
             font-weight: 600;
             font-size: 14px;
           }
 
           input {
             width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            font-size: 15px;
+            padding: var(--spacing-md);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 14px;
             box-sizing: border-box;
+            background: var(--bg-surface);
+            color: var(--text-primary);
 
             &:disabled {
-              background: #f9fafb;
-              color: #6b7280;
+              background: var(--bg-surface-2);
+              color: var(--text-secondary);
             }
           }
         }
 
         .note {
-          margin: 16px 0 0 0;
-          padding: 12px;
-          background: #fef3c7;
-          border-radius: 8px;
-          color: #92400e;
+          margin: var(--spacing-lg) 0 0 0;
+          padding: var(--spacing-md);
+          background: var(--warning-light);
+          border-radius: var(--radius-md);
+          color: #856404;
           font-size: 14px;
+          display: flex;
+          align-items: center;
+          gap: var(--spacing-sm);
+
+          .material-icons {
+            font-size: 18px;
+          }
         }
 
         .preference-item {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 20px 0;
-          border-bottom: 1px solid #e5e7eb;
+          padding: var(--spacing-lg) 0;
+          border-bottom: 1px solid var(--border);
 
           &:last-child {
             border-bottom: none;
           }
 
           .preference-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            flex: 1;
+
+            .material-icons {
+              font-size: 24px;
+              color: var(--text-secondary);
+            }
+
             h4 {
-              margin: 0 0 4px 0;
-              font-size: 16px;
-              color: #1e2a38;
+              margin: 0 0 var(--spacing-xs) 0;
+              font-size: 15px;
+              font-weight: 600;
+              color: var(--text-primary);
             }
 
             p {
               margin: 0;
-              font-size: 14px;
-              color: #6b7280;
+              font-size: 13px;
+              color: var(--text-secondary);
             }
           }
         }
 
         &.danger-zone {
-          border: 2px solid #fecaca;
+          border: 1px solid var(--danger-light);
 
           p {
-            color: #6b7280;
-            margin-bottom: 16px;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
           }
         }
       }
@@ -197,8 +230,8 @@ import { AuthService } from '../../core/services/auth.service';
       .toggle {
         position: relative;
         display: inline-block;
-        width: 56px;
-        height: 30px;
+        width: 52px;
+        height: 28px;
 
         input {
           opacity: 0;
@@ -213,102 +246,41 @@ import { AuthService } from '../../core/services/auth.service';
           left: 0;
           right: 0;
           bottom: 0;
-          background-color: #e5e7eb;
-          transition: 0.3s;
-          border-radius: 30px;
+          background-color: var(--border);
+          transition: var(--transition-base);
+          border-radius: 28px;
 
           &:before {
             position: absolute;
             content: "";
-            height: 22px;
-            width: 22px;
+            height: 20px;
+            width: 20px;
             left: 4px;
             bottom: 4px;
             background-color: white;
-            transition: 0.3s;
+            transition: var(--transition-base);
             border-radius: 50%;
           }
         }
 
         input:checked + .slider {
-          background: linear-gradient(135deg, #667eea, #764ba2);
+          background: var(--primary);
         }
 
         input:checked + .slider:before {
-          transform: translateX(26px);
+          transform: translateX(24px);
         }
       }
 
       .btn-danger {
-        padding: 12px 24px;
-        background: #ef4444;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-sm);
 
-        &:hover {
-          background: #dc2626;
+        .material-icons {
+          font-size: 18px;
         }
       }
-
-      .btn-secondary {
-        padding: 12px 24px;
-        background: #f3f4f6;
-        color: #1e2a38;
-        border: none;
-        border-radius: 8px;
-        font-weight: 600;
-        cursor: pointer;
-
-        &:hover {
-          background: #e5e7eb;
-        }
-      }
-    }
-
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-    }
-
-    .modal {
-      background: white;
-      border-radius: 16px;
-      padding: 32px;
-      max-width: 400px;
-      width: 90%;
-
-      h2 {
-        margin: 0 0 16px 0;
-        color: #1e2a38;
-      }
-
-      p {
-        margin: 0 0 24px 0;
-        color: #6b7280;
-      }
-
-      .modal-actions {
-        display: flex;
-        gap: 12px;
-        justify-content: flex-end;
-      }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
     }
   `]
 })
@@ -321,12 +293,21 @@ export class SettingsComponent {
 
   constructor(private authService: AuthService) {
     this.currentUser = this.authService.currentUserValue;
+    this.darkMode = document.body.classList.contains('dark-theme');
   }
 
   formatRole(role: string): string {
     return role.split('_').map(word =>
       word.charAt(0).toUpperCase() + word.slice(1)
     ).join(' ');
+  }
+
+  toggleDarkMode(): void {
+    if (this.darkMode) {
+      document.body.classList.add('dark-theme');
+    } else {
+      document.body.classList.remove('dark-theme');
+    }
   }
 
   logout(): void {

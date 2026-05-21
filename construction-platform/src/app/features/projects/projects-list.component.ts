@@ -17,7 +17,8 @@ import { Project } from '../../core/models/project.model';
           <p class="subtitle">Manage all your construction projects</p>
         </div>
         <button class="btn-primary" (click)="showCreateModal = true">
-          + New Project
+          <span class="material-icons">add</span>
+          New Project
         </button>
       </div>
 
@@ -87,8 +88,12 @@ import { Project } from '../../core/models/project.model';
             </div>
           </div>
           <div class="project-actions">
-            <button class="btn-icon btn-edit" (click)="editProject(project)" title="Edit">Edit</button>
-            <button class="btn-icon btn-delete" (click)="deleteProject(project)" title="Delete">Delete</button>
+            <button class="btn-icon btn-edit" (click)="editProject(project)" title="Edit">
+              <span class="material-icons">edit</span>
+            </button>
+            <button class="btn-icon btn-delete" (click)="deleteProject(project)" title="Delete">
+              <span class="material-icons">delete</span>
+            </button>
           </div>
         </div>
       </div>
@@ -181,101 +186,40 @@ import { Project } from '../../core/models/project.model';
   `,
   styles: [`
     .projects-page {
-      animation: fadeIn 0.5s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .page-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 32px;
-
-      h1 {
-        margin: 0 0 8px 0;
-        font-size: 32px;
-        font-weight: 700;
-        color: #1e2a38;
-      }
-
-      .subtitle {
-        margin: 0;
-        color: #6b7280;
-        font-size: 16px;
-      }
-    }
-
-    .btn-primary {
-      padding: 12px 24px;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-
-      &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
-      }
+      padding: 0;
     }
 
     .filters {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-      align-items: center;
-
-      .filter-group {
+      .search-input {
         flex: 1;
         min-width: 200px;
       }
 
-      .search-input, .filter-select {
-        width: 100%;
-        padding: 12px 16px;
-        border: 2px solid #e5e7eb;
-        border-radius: 10px;
-        font-size: 14px;
-        transition: all 0.2s;
-
-        &:focus {
-          outline: none;
-          border-color: #667eea;
-          box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-      }
-
       .view-toggle {
         display: flex;
-        gap: 8px;
+        gap: var(--spacing-sm);
 
         button {
-          width: 44px;
-          height: 44px;
-          background: white;
-          border: 2px solid #e5e7eb;
-          border-radius: 8px;
-          font-size: 18px;
+          width: 40px;
+          height: 40px;
+          background: var(--bg-surface);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-md);
           cursor: pointer;
-          transition: all 0.2s;
+          transition: all var(--transition-fast);
+          color: var(--text-secondary);
+          font-size: 14px;
+          font-weight: 600;
 
           &:hover {
-            border-color: #667eea;
-            background: #f9fafb;
+            border-color: var(--primary);
+            color: var(--primary);
           }
 
           &.active {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border-color: transparent;
-            filter: grayscale(1) brightness(2);
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
           }
         }
       }
@@ -284,7 +228,7 @@ import { Project } from '../../core/models/project.model';
     .projects-container {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 24px;
+      gap: var(--spacing-xl);
 
       &.list-view {
         grid-template-columns: 1fr;
@@ -293,15 +237,14 @@ import { Project } from '../../core/models/project.model';
 
     .project-card {
       position: relative;
-      background: white;
-      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      transition: all 0.3s;
+      transition: box-shadow var(--transition-base);
 
       &:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        box-shadow: var(--shadow-md);
       }
 
       .project-image {
@@ -313,78 +256,40 @@ import { Project } from '../../core/models/project.model';
           width: 100%;
           height: 100%;
           object-fit: cover;
-          transition: transform 0.3s;
         }
 
         .status-badge {
           position: absolute;
-          top: 16px;
-          right: 16px;
-          padding: 6px 16px;
-          border-radius: 20px;
-          font-size: 12px;
-          font-weight: 700;
-          backdrop-filter: blur(10px);
-
-          &.status-planning {
-            background: rgba(219, 234, 254, 0.9);
-            color: #1e40af;
-          }
-
-          &.status-active {
-            background: rgba(209, 250, 229, 0.9);
-            color: #065f46;
-          }
-
-          &.status-delayed {
-            background: rgba(254, 215, 170, 0.9);
-            color: #92400e;
-          }
-
-          &.status-completed {
-            background: rgba(224, 231, 255, 0.9);
-            color: #3730a3;
-          }
+          top: 12px;
+          right: 12px;
         }
-      }
-
-      &:hover .project-image img {
-        transform: scale(1.1);
       }
 
       .project-actions {
         position: absolute;
         top: 12px;
-        right: 12px;
+        left: 12px;
         display: flex;
-        gap: 8px;
+        gap: var(--spacing-sm);
         opacity: 0;
-        transition: opacity 0.2s;
+        transition: opacity var(--transition-base);
 
         .btn-icon {
-          width: 36px;
-          height: 36px;
-          border: none;
-          border-radius: 8px;
-          font-size: 16px;
-          cursor: pointer;
-          transition: all 0.2s;
-          backdrop-filter: blur(10px);
+          background: var(--bg-surface);
+          color: var(--text-primary);
 
-          &.btn-edit {
-            background: rgba(59, 130, 246, 0.9);
-            &:hover {
-              background: rgb(37, 99, 235);
-              transform: scale(1.1);
-            }
+          &.btn-edit:hover {
+            background: var(--primary);
+            color: white;
           }
 
-          &.btn-delete {
-            background: rgba(239, 68, 68, 0.9);
-            &:hover {
-              background: rgb(220, 38, 38);
-              transform: scale(1.1);
-            }
+          &.btn-delete:hover {
+            background: var(--danger);
+            color: white;
+          }
+
+          .material-icons {
+            font-size: 18px;
           }
         }
       }
@@ -394,59 +299,50 @@ import { Project } from '../../core/models/project.model';
       }
 
       .project-content {
-        padding: 24px;
+        padding: var(--spacing-xl);
         cursor: pointer;
 
         h3 {
-          margin: 0 0 8px 0;
-          font-size: 20px;
-          font-weight: 700;
-          color: #1e2a38;
+          margin: 0 0 var(--spacing-sm) 0;
+          font-size: 18px;
+          font-weight: 600;
+          color: var(--text-primary);
         }
 
         .project-location {
-          margin: 0 0 8px 0;
+          margin: 0 0 var(--spacing-sm) 0;
           font-size: 14px;
-          color: #6b7280;
+          color: var(--text-secondary);
         }
 
         .project-description {
-          margin: 0 0 16px 0;
+          margin: 0 0 var(--spacing-lg) 0;
           font-size: 14px;
-          color: #9ca3af;
+          color: var(--text-secondary);
           line-height: 1.5;
         }
 
         .project-stats {
-          margin-bottom: 16px;
+          margin-bottom: var(--spacing-lg);
 
           .stat {
             .stat-label {
               display: block;
               font-size: 12px;
-              color: #6b7280;
-              margin-bottom: 8px;
+              color: var(--text-secondary);
+              margin-bottom: var(--spacing-sm);
               font-weight: 600;
+              text-transform: uppercase;
             }
 
             .progress-bar {
-              height: 8px;
-              background: #e5e7eb;
-              border-radius: 4px;
-              overflow: hidden;
-              margin-bottom: 6px;
-
-              .progress-fill {
-                height: 100%;
-                background: linear-gradient(90deg, #667eea, #764ba2);
-                transition: width 0.3s;
-              }
+              margin-bottom: var(--spacing-sm);
             }
 
             .stat-value {
               font-size: 14px;
-              font-weight: 700;
-              color: #1e2a38;
+              font-weight: 600;
+              color: var(--text-primary);
             }
           }
         }
@@ -455,8 +351,8 @@ import { Project } from '../../core/models/project.model';
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding-top: 16px;
-          border-top: 1px solid #e5e7eb;
+          padding-top: var(--spacing-lg);
+          border-top: 1px solid var(--border);
 
           .budget-info {
             display: flex;
@@ -464,184 +360,28 @@ import { Project } from '../../core/models/project.model';
 
             .budget-label {
               font-size: 11px;
-              color: #9ca3af;
+              color: var(--text-tertiary);
               text-transform: uppercase;
               font-weight: 600;
-              margin-bottom: 4px;
+              margin-bottom: var(--spacing-xs);
             }
 
             .budget-value {
               font-size: 16px;
-              font-weight: 700;
-              color: #10b981;
+              font-weight: 600;
+              color: var(--success);
             }
           }
 
           .timeline {
             display: flex;
             align-items: center;
-            gap: 6px;
-            color: #6b7280;
+            gap: var(--spacing-xs);
+            color: var(--text-secondary);
             font-size: 13px;
-
-            .timeline-icon {
-              font-size: 16px;
-            }
           }
         }
       }
-    }
-
-    .loading, .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: #9ca3af;
-    }
-
-    .empty-state {
-      .empty-icon {
-        font-size: 80px;
-        margin-bottom: 16px;
-      }
-
-      h3 {
-        margin: 0 0 8px 0;
-        color: #374151;
-      }
-
-      p {
-        margin: 0;
-        color: #9ca3af;
-      }
-    }
-
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      animation: fadeIn 0.2s;
-    }
-
-    .modal {
-      background: white;
-      border-radius: 16px;
-      padding: 32px;
-      max-width: 600px;
-      width: 90%;
-      max-height: 90vh;
-      overflow-y: auto;
-      animation: slideUp 0.3s;
-
-      &.modal-small {
-        max-width: 400px;
-      }
-
-      h2 {
-        margin: 0 0 24px 0;
-        color: #1e2a38;
-      }
-
-      p {
-        color: #6b7280;
-        line-height: 1.6;
-        margin-bottom: 24px;
-      }
-
-      .project-form {
-        .form-group {
-          margin-bottom: 20px;
-
-          label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #374151;
-            font-size: 14px;
-          }
-
-          .form-input {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            font-size: 14px;
-            transition: all 0.2s;
-            box-sizing: border-box;
-
-            &:focus {
-              outline: none;
-              border-color: #667eea;
-              box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-            }
-          }
-
-          textarea.form-input {
-            resize: vertical;
-            font-family: inherit;
-          }
-        }
-
-        .form-row {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 16px;
-        }
-      }
-
-      .modal-actions {
-        display: flex;
-        gap: 12px;
-        justify-content: flex-end;
-        margin-top: 24px;
-      }
-
-      .btn-secondary {
-        padding: 12px 24px;
-        background: #f3f4f6;
-        color: #1e2a38;
-        border: none;
-        border-radius: 8px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background 0.2s;
-
-        &:hover {
-          background: #e5e7eb;
-        }
-      }
-
-      .btn-danger {
-        padding: 12px 24px;
-        background: #ef4444;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.2s;
-
-        &:hover:not(:disabled) {
-          background: #dc2626;
-          transform: translateY(-1px);
-        }
-
-        &:disabled {
-          opacity: 0.5;
-          cursor: not-allowed;
-        }
-      }
-    }
-
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     @media (max-width: 768px) {
