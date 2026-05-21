@@ -6,7 +6,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 })
 export class ThemeService {
   private readonly THEME_KEY = 'app-theme';
-  private isDarkTheme = new BehaviorSubject<boolean>(false);
+  private isDarkTheme = new BehaviorSubject<boolean>(true);
 
   public isDarkTheme$: Observable<boolean> = this.isDarkTheme.asObservable();
 
@@ -16,9 +16,9 @@ export class ThemeService {
 
   private loadTheme(): void {
     const savedTheme = localStorage.getItem(this.THEME_KEY);
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-    const useDarkTheme = savedTheme === 'dark' || (!savedTheme && prefersDark);
+    const useDarkTheme = savedTheme ? savedTheme === 'dark' : true;
+
     this.setTheme(useDarkTheme);
   }
 
