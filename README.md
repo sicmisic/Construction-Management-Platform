@@ -46,12 +46,6 @@ Visit **http://localhost:4200** in your browser.
 
 ## 🎨 Design System
 
-**Colors:**
-- Primary: `#FF6A00` (Orange)
-- Dark Blue: `#1E2A38`
-- Background: `#f5f7fa`
-- Card gradients and smooth animations
-
 **UI/UX:**
 - Inspired by Jira + Monday.com + Procore
 - Card-based layouts
