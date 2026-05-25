@@ -191,6 +191,12 @@ npm test
 
 MIT License - Feel free to use for learning and demonstration purposes.
 
+You can also use this project as a starting point for your own project or school/uni projects that require a realistic frontend with mock data built with Angular.
+
+Feel free to fork the repository, or clone it and customize it as needed!
+
+PS: Remember to change it a bit in case you are showing it as a school/uni project, so no inconveniences happen during exams ;).
+
 ## LINK:
 Deployed on Vercel:
 https://constructiq-demo.vercel.app/
