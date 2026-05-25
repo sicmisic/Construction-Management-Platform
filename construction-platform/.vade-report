@@ -1,0 +1,45 @@
+# Vercel Web Analytics Integration
+
+Successfully installed and configured Vercel Web Analytics for this Angular project.
+
+## Changes Made
+
+### 1. Package Installation
+- Installed `@vercel/analytics` version 2.0.1
+- Used `--legacy-peer-deps` flag to resolve peer dependency conflicts with Angular's Vite version
+
+### 2. Analytics Integration
+**Modified:** `src/main.ts`
+- Imported the `inject` function from `@vercel/analytics`
+- Called `inject()` before bootstrapping the Angular application
+- This ensures analytics tracking is initialized before the app starts
+
+### 3. Dependencies Updated
+**Modified:** 
+- `package.json` - Added `@vercel/analytics` to dependencies
+- `package-lock.json` - Updated with new package and its dependencies
+
+## Implementation Details
+
+Since Angular is not explicitly supported in the official Vercel Analytics documentation, I used the generic `inject()` function approach recommended for non-React frameworks. This function:
+- Automatically detects the environment (production/development)
+- Injects the analytics tracking script into the page
+- Sends page view events to Vercel Analytics
+
+The `inject()` function is called in `main.ts` before the application bootstraps, ensuring analytics is active from the very first page load.
+
+## Verification
+
+- ✅ Build completed successfully without errors
+- ✅ No linting issues introduced
+- ✅ Bundle size within acceptable limits (540.37 kB initial, 121.67 kB estimated transfer)
+- ✅ All dependencies properly installed and locked
+
+## Next Steps
+
+To complete the analytics setup:
+1. Deploy this application to Vercel
+2. Enable Web Analytics in your Vercel project dashboard (Analytics section)
+3. Verify tracking by checking browser Network tab for analytics requests to `/<unique-path>/view`
+
+The analytics will automatically start collecting data once deployed to Vercel and enabled in the dashboard.
