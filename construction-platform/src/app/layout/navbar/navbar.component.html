@@ -1,6 +1,12 @@
 <nav class="navbar">
   <div class="search-container">
-    <span class="search-icon">Search</span>
+    <div class="search-icon">
+      <svg class="search-icon-svg" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </div>
+
     <input
       type="text"
       placeholder="Search projects, tasks, resources..."
@@ -13,7 +19,14 @@
   <div class="navbar-actions">
     <div class="notification-container">
       <button class="icon-btn" (click)="toggleNotifications()">
-        <span class="icon">N</span>
+        <svg class="icon-svg" viewBox="0 0 24 24">
+          <path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2z" fill="currentColor"/>
+          <path d="M18 16V11a6 6 0 10-12 0v5l-2 2v1h16v-1l-2-2z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"/>
+        </svg>
+
         <span *ngIf="unreadCount > 0" class="badge">{{ unreadCount }}</span>
       </button>
 
@@ -49,7 +62,10 @@
     </div>
 
     <div class="current-time">
-      <span class="time-icon">Time</span>
+      <svg class="icon-svg" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M12 7v6l4 2" stroke="currentColor" stroke-width="2"/>
+      </svg>
       <span class="time-text">{{ currentTime }}</span>
     </div>
   </div>

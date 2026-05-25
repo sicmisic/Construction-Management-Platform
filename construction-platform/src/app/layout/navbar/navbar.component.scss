@@ -248,3 +248,23 @@
     font-weight: 600;
   }
 }
+
+.icon-svg,
+.search-icon-svg {
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary);
+}
+
+.icon-btn:hover .icon-svg {
+  color: var(--primary);
+}
+
+.icon-btn {
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(25, 118, 210, 0.15);
+}

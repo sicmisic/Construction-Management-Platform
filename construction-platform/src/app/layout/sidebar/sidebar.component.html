@@ -1,7 +1,22 @@
 <aside class="sidebar" [class.collapsed]="collapsed">
   <div class="sidebar-header">
-    <span class="logo">CM</span>
-    <h2 *ngIf="!collapsed">ConstrMgr</h2>
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+          <rect width="256" height="256" rx="48" fill="#0B1220"/>
+
+          <rect x="60" y="60" width="35" height="120" fill="#1976D2"/>
+          <rect x="100" y="40" width="55" height="140" fill="#1E88E5"/>
+          <rect x="160" y="75" width="30" height="105" fill="#1976D2"/>
+
+          <rect x="55" y="180" width="145" height="10" fill="#125AA3"/>
+        </svg>
+      </div>
+
+      <h2 *ngIf="!collapsed" class="brand-title">
+        Construct<span class="accent">IQ</span>
+      </h2>
+    </div>
     <button class="toggle-btn" (click)="toggleSidebar()">
       {{ collapsed ? '→' : '←' }}
     </button>
@@ -9,31 +24,55 @@
 
   <nav class="sidebar-nav">
     <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
-      <span class="icon">D</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" fill="currentColor"/>
+        <rect x="14" y="3" width="7" height="7" fill="currentColor"/>
+        <rect x="3" y="14" width="7" height="7" fill="currentColor"/>
+        <rect x="14" y="14" width="7" height="7" fill="currentColor"/>
+      </svg>
       <span *ngIf="!collapsed" class="label">Dashboard</span>
     </a>
     <a routerLink="/projects" routerLinkActive="active" class="nav-item">
-      <span class="icon">P</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h10v2H4v-2z" fill="currentColor"/>
+      </svg>
       <span *ngIf="!collapsed" class="label">Projects</span>
     </a>
     <a routerLink="/tasks" routerLinkActive="active" class="nav-item">
-      <span class="icon">T</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M2 12h5v2H2v-2zm0 6h5v2H2v-2z" fill="currentColor"/>
+      </svg>
       <span *ngIf="!collapsed" class="label">Tasks</span>
     </a>
     <a routerLink="/resources" routerLinkActive="active" class="nav-item">
-      <span class="icon">R</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3" fill="currentColor"/>
+        <path d="M4 20c1-4 15-4 16 0" fill="currentColor"/>
+      </svg>
       <span *ngIf="!collapsed" class="label">Resources</span>
     </a>
     <a routerLink="/schedule" routerLinkActive="active" class="nav-item">
-      <span class="icon">S</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor"/>
+        <path d="M8 2v4M16 2v4" stroke="currentColor"/>
+        <path d="M3 10h18" stroke="currentColor"/>
+      </svg>
       <span *ngIf="!collapsed" class="label">Schedule</span>
     </a>
     <a routerLink="/analytics" routerLinkActive="active" class="nav-item">
-      <span class="icon">A</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <rect x="4" y="12" width="3" height="8" fill="currentColor"/>
+        <rect x="10" y="8" width="3" height="12" fill="currentColor"/>
+        <rect x="16" y="4" width="3" height="16" fill="currentColor"/>
+      </svg>
       <span *ngIf="!collapsed" class="label">Analytics</span>
     </a>
     <a routerLink="/settings" routerLinkActive="active" class="nav-item">
-      <span class="icon">C</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <path d="M12 8a4 4 0 100 8 4 4 0 000-8z" fill="currentColor"/>
+        <path d="M2 12h4m12 0h4M12 2v4m0 12v4" stroke="currentColor"/>
+      </svg>
       <span *ngIf="!collapsed" class="label">Settings</span>
     </a>
   </nav>
@@ -47,7 +86,10 @@
       </div>
     </div>
     <button class="logout-btn" (click)="logout()" [title]="collapsed ? 'Logout' : ''">
-      <span class="icon">Exit</span>
+      <svg class="nav-icon" viewBox="0 0 24 24">
+        <path d="M10 17l1.5-1.5L8 12l3.5-3.5L10 7l-5 5 5 5z" fill="currentColor"/>
+        <path d="M13 4h7v16h-7" fill="none" stroke="currentColor"/>
+      </svg>
       <span *ngIf="!collapsed">Logout</span>
     </button>
   </div>

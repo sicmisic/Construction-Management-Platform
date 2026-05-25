@@ -24,30 +24,41 @@
 .logo {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-md);
-
-  .logo-icon {
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--primary);
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--primary-light);
-    border-radius: var(--radius-md);
-  }
-
-  h1 {
-    font-size: 24px;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 0;
-  }
+  gap: 12px;
 }
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: Inter, Arial, sans-serif;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+}
+
+.brand-name .accent {
+  color: #1976D2;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
 
 .subtitle {
   color: var(--text-secondary);
@@ -144,4 +155,45 @@
       text-decoration: underline;
     }
   }
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-mark svg {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  overflow: hidden;
+  filter: drop-shadow(0 6px 14px rgba(25, 118, 210, 0.25));
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.brand-name .accent {
+  color: var(--primary);
 }
