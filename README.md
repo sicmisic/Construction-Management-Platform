@@ -193,4 +193,4 @@ MIT License - Feel free to use for learning and demonstration purposes.
 
 ## LINK:
 Deployed on Vercel:
-https://constructiq-demo.vercel.app/
+https://structyra.vercel.app/
