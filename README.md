@@ -46,12 +46,6 @@ Visit **http://localhost:4200** in your browser.
 
 ## 🎨 Design System
 
-**Colors:**
-- Primary: `#FF6A00` (Orange)
-- Dark Blue: `#1E2A38`
-- Background: `#f5f7fa`
-- Card gradients and smooth animations
-
 **UI/UX:**
 - Inspired by Jira + Monday.com + Procore
 - Card-based layouts
@@ -190,6 +184,12 @@ npm test
 ## 📄 License
 
 MIT License - Feel free to use for learning and demonstration purposes.
+
+You can also use this project as a starting point for your own project or school/uni projects that require a realistic frontend with mock data built with Angular.
+
+Feel free to fork the repository, or clone it and customize it as needed!
+
+PS: Remember to change it a bit in case you are showing it as a school/uni project, so no inconveniences happen during exams ;).
 
 ## LINK:
 Deployed on Vercel:
