@@ -12,110 +12,110 @@ import { Task } from '../../core/models/task.model';
   imports: [CommonModule, RouterModule, DragDropModule],
   template: `
     <div class="project-detail" *ngIf="project">
-      <div class="project-header">
-        <button routerLink="/projects" class="back-btn">
-          <span class="material-icons">arrow_back</span>
-          Back
-        </button>
-        <div class="header-content">
-          <h1>{{ project.name }}</h1>
-          <p class="location">
-            <span class="material-icons">location_on</span>
+      <!-- Header -->
+      <div class="detail-header">
+        <a routerLink="/projects" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M19 12H5M12 5l-7 7 7 7"/>
+          </svg>
+          Projects
+        </a>
+        <div class="header-main">
+          <div class="header-title-wrap">
+            <h1>{{ project.name }}</h1>
+            <span class="badge" [ngClass]="'status-' + project.status">{{ getStatusLabel(project.status) }}</span>
+          </div>
+          <div class="header-loc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
             {{ project.location }}
-          </p>
+          </div>
         </div>
-        <span class="status-badge" [ngClass]="'status-' + project.status">
-          {{ getStatusLabel(project.status) }}
-        </span>
       </div>
 
-      <div class="project-overview">
-        <div class="overview-card">
-          <h3>Progress</h3>
-          <div class="big-number">{{ project.progress }}%</div>
-          <div class="progress-bar">
+      <!-- Overview cards -->
+      <div class="overview-grid">
+        <div class="ov-card">
+          <div class="ov-label">Progress</div>
+          <div class="ov-value">{{ project.progress }}%</div>
+          <div class="progress-bar ov-bar">
             <div class="progress-fill" [style.width.%]="project.progress"></div>
           </div>
         </div>
 
-        <div class="overview-card">
-          <h3>Budget</h3>
-          <div class="big-number">{{ formatCurrency(project.budget) }}</div>
-          <div class="budget-used">{{ formatCurrency(project.budgetUsed) }} used</div>
+        <div class="ov-card">
+          <div class="ov-label">Total Budget</div>
+          <div class="ov-value">{{ formatCurrency(project.budget) }}</div>
+          <div class="ov-sub">{{ formatCurrency(project.budgetUsed) }} used</div>
         </div>
 
-        <div class="overview-card">
-          <h3>Timeline</h3>
-          <div class="timeline-dates">
-            <div class="date-item">
-              <span class="label">Start</span>
-              <span class="value">{{ formatDate(project.startDate) }}</span>
-            </div>
-            <div class="date-item">
-              <span class="label">End</span>
-              <span class="value">{{ formatDate(project.endDate) }}</span>
-            </div>
-          </div>
+        <div class="ov-card">
+          <div class="ov-label">Start Date</div>
+          <div class="ov-value ov-date">{{ formatDate(project.startDate) }}</div>
+          <div class="ov-sub">→ {{ formatDate(project.endDate) }}</div>
         </div>
 
-        <div class="overview-card">
-          <h3>Tasks</h3>
-          <div class="big-number">{{ tasks.length }}</div>
-          <div class="task-breakdown">
-            {{ getCompletedTasksCount() }} completed
-          </div>
+        <div class="ov-card">
+          <div class="ov-label">Total Tasks</div>
+          <div class="ov-value">{{ tasks.length }}</div>
+          <div class="ov-sub ov-green">{{ getCompletedTasksCount() }} completed</div>
         </div>
       </div>
 
+      <!-- Kanban -->
       <div class="kanban-section">
         <h2>Task Board</h2>
         <div class="kanban-board">
-          <div class="kanban-column" *ngFor="let status of columns">
-            <div class="column-header">
-              <h3>{{ status.label }}</h3>
-              <span class="task-count">{{ status.tasks.length }}</span>
+          <div class="kanban-col" *ngFor="let status of columns" [ngClass]="'col-' + status.key">
+            <div class="col-header">
+              <div class="col-title-wrap">
+                <div class="col-dot" [ngClass]="'dot-' + status.key"></div>
+                <h3>{{ status.label }}</h3>
+              </div>
+              <span class="col-count">{{ status.tasks.length }}</span>
             </div>
 
             <div
-              class="task-list"
+              class="task-drop-zone"
               cdkDropList
               [id]="status.key"
               [cdkDropListData]="status.tasks"
               [cdkDropListConnectedTo]="getColumnIds()"
               (cdkDropListDropped)="onTaskDrop($event)"
             >
-              <div
-                class="task-card"
-                *ngFor="let task of status.tasks"
-                cdkDrag
-              >
-                <div class="task-header">
-                  <h4>{{ task.title }}</h4>
-                  <span class="priority-badge" [ngClass]="'priority-' + task.priority">
-                    {{ task.priority }}
-                  </span>
-                </div>
-                <p class="task-description">{{ task.description }}</p>
-                <div class="task-meta">
-                  <span class="assignee">
-                    <span class="material-icons">person</span>
-                    {{ task.assignedToName }}
-                  </span>
-                  <span class="due-date">
-                    <span class="material-icons">event</span>
-                    {{ formatDate(task.dueDate) }}
-                  </span>
-                </div>
-                <div class="task-progress">
-                  <div class="progress-bar-small">
-                    <div class="progress-fill" [style.width.%]="task.progress"></div>
-                  </div>
-                  <span class="progress-text">{{ task.progress }}%</span>
-                </div>
+              <div *ngIf="status.tasks.length === 0" class="col-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+                Drop tasks here
               </div>
 
-              <div class="empty-column" *ngIf="status.tasks.length === 0">
-                No tasks
+              <div class="task-card" *ngFor="let task of status.tasks" cdkDrag>
+                <div class="tc-prio-strip" [ngClass]="'strip-' + task.priority"></div>
+                <div class="tc-body">
+                  <div class="tc-top">
+                    <h4>{{ task.title }}</h4>
+                    <span class="prio-tag" [ngClass]="'prio-' + task.priority">{{ task.priority }}</span>
+                  </div>
+                  <p class="tc-desc">{{ task.description }}</p>
+                  <div class="tc-meta">
+                    <div class="tc-assignee">
+                      <div class="a-dot">{{ task.assignedToName ? task.assignedToName.charAt(0) : '?' }}</div>
+                      <span>{{ task.assignedToName }}</span>
+                    </div>
+                    <div class="tc-date">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>
+                      </svg>
+                      {{ formatDate(task.dueDate) }}
+                    </div>
+                  </div>
+                  <div class="tc-progress">
+                    <div class="tcp-bar"><div class="tcp-fill" [style.width.%]="task.progress"></div></div>
+                    <span>{{ task.progress }}%</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -124,330 +124,339 @@ import { Task } from '../../core/models/task.model';
     </div>
 
     <div *ngIf="!project && !loading" class="not-found">
-      <h2>Project not found</h2>
-      <button routerLink="/projects" class="btn-primary">Back to Projects</button>
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3>Project not found</h3>
+        <p>The project you're looking for doesn't exist.</p>
+      </div>
+      <div style="text-align:center; margin-top: 24px;">
+        <a routerLink="/projects" class="btn-primary">Back to Projects</a>
+      </div>
     </div>
   `,
   styles: [`
-    .project-detail {
-      padding: 0;
+    .project-detail { padding: 0; }
+
+    /* Header */
+    .detail-header { margin-bottom: var(--spacing-2xl); }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: var(--spacing-lg);
+      transition: color var(--transition-fast);
+
+      svg { width: 16px; height: 16px; }
+      &:hover { color: var(--primary); }
     }
 
-    .project-header {
+    .header-main { display: flex; flex-direction: column; gap: 6px; }
+
+    .header-title-wrap {
       display: flex;
-      align-items: flex-start;
-      gap: var(--spacing-xl);
+      align-items: center;
+      gap: var(--spacing-md);
+      flex-wrap: wrap;
+
+      h1 { margin: 0; }
+    }
+
+    .header-loc {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--text-tertiary);
+
+      svg { width: 14px; height: 14px; }
+    }
+
+    /* Overview */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-lg);
       margin-bottom: var(--spacing-2xl);
 
-      .back-btn {
-        padding: var(--spacing-md) var(--spacing-lg);
-        background: var(--bg-surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        color: var(--text-primary);
-        font-weight: 600;
-        cursor: pointer;
-        transition: all var(--transition-fast);
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-xs);
-
-        .material-icons {
-          font-size: 18px;
-        }
-
-        &:hover {
-          border-color: var(--primary);
-          color: var(--primary);
-        }
-      }
-
-      .header-content {
-        flex: 1;
-
-        h1 {
-          margin: 0 0 var(--spacing-sm) 0;
-          font-size: 28px;
-          font-weight: 600;
-          color: var(--text-primary);
-        }
-
-        .location {
-          margin: 0;
-          color: var(--text-secondary);
-          font-size: 14px;
-          display: flex;
-          align-items: center;
-          gap: var(--spacing-xs);
-
-          .material-icons {
-            font-size: 18px;
-          }
-        }
-      }
+      @media (max-width: 1000px) { grid-template-columns: repeat(2, 1fr); }
+      @media (max-width: 500px)  { grid-template-columns: 1fr; }
     }
 
-    .project-overview {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: var(--spacing-xl);
-      margin-bottom: var(--spacing-3xl);
-
-      .overview-card {
-        background: var(--bg-surface);
-        border: 1px solid var(--border);
-        padding: var(--spacing-xl);
-        border-radius: var(--radius-lg);
-
-        h3 {
-          margin: 0 0 var(--spacing-md) 0;
-          font-size: 12px;
-          color: var(--text-secondary);
-          font-weight: 600;
-          text-transform: uppercase;
-        }
-
-        .big-number {
-          font-size: 32px;
-          font-weight: 600;
-          color: var(--text-primary);
-          margin-bottom: var(--spacing-md);
-        }
-
-        .budget-used {
-          font-size: 14px;
-          color: var(--text-secondary);
-        }
-
-        .timeline-dates {
-          display: flex;
-          flex-direction: column;
-          gap: var(--spacing-md);
-
-          .date-item {
-            display: flex;
-            justify-content: space-between;
-
-            .label {
-              color: var(--text-secondary);
-              font-size: 14px;
-            }
-
-            .value {
-              font-weight: 600;
-              color: var(--text-primary);
-            }
-          }
-        }
-
-        .task-breakdown {
-          font-size: 14px;
-          color: var(--success);
-          font-weight: 600;
-        }
-      }
+    .ov-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-xl);
+      box-shadow: var(--shadow-xs);
     }
 
-    .kanban-section {
-      h2 {
-        margin: 0 0 var(--spacing-xl) 0;
-        font-size: 20px;
-        font-weight: 600;
-        color: var(--text-primary);
-      }
+    .ov-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-tertiary);
+      margin-bottom: 6px;
+    }
+
+    .ov-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+      margin-bottom: var(--spacing-sm);
+
+      &.ov-date { font-size: 16px; letter-spacing: 0; }
+    }
+
+    .ov-bar { margin-top: 4px; }
+
+    .ov-sub {
+      font-size: 12px;
+      color: var(--text-tertiary);
+
+      &.ov-green { color: var(--success); font-weight: 600; }
+    }
+
+    /* Kanban */
+    .kanban-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 var(--spacing-xl) 0;
     }
 
     .kanban-board {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--spacing-xl);
+      grid-template-columns: repeat(4, minmax(260px, 1fr));
+      gap: var(--spacing-lg);
       overflow-x: auto;
       padding-bottom: var(--spacing-lg);
 
-      @media (max-width: 1200px) {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      @media (max-width: 768px) {
-        grid-template-columns: 1fr;
-      }
+      @media (max-width: 1200px) { grid-template-columns: repeat(2, minmax(260px, 1fr)); }
+      @media (max-width: 700px)  { grid-template-columns: minmax(260px, 1fr); }
     }
 
-    .kanban-column {
+    .kanban-col {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-md);
+      min-width: 260px;
+    }
+
+    .col-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--spacing-sm) var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .col-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+
+      h3 { margin: 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    }
+
+    .col-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+
+      &.dot-todo       { background: var(--text-tertiary); }
+      &.dot-in_progress{ background: var(--warning); }
+      &.dot-review     { background: #7C3AED; }
+      &.dot-done       { background: var(--success); }
+    }
+
+    .col-count {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: var(--spacing-lg);
-      min-width: 280px;
-
-      .column-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: var(--spacing-lg);
-        padding-bottom: var(--spacing-md);
-        border-bottom: 1px solid var(--border);
-
-        h3 {
-          margin: 0;
-          font-size: 14px;
-          font-weight: 600;
-          color: var(--text-primary);
-          text-transform: uppercase;
-        }
-
-        .task-count {
-          background: var(--bg-surface-2);
-          padding: var(--spacing-xs) var(--spacing-md);
-          border-radius: var(--radius-sm);
-          font-size: 12px;
-          font-weight: 600;
-          color: var(--text-secondary);
-        }
-      }
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
     }
 
-    .task-list {
-      min-height: 500px;
+    .task-drop-zone {
+      min-height: 480px;
       display: flex;
       flex-direction: column;
-      gap: var(--spacing-md);
+      gap: var(--spacing-sm);
+    }
+
+    .col-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      color: var(--text-tertiary);
+      font-size: 12px;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-2xl);
+      min-height: 120px;
+
+      svg { width: 20px; height: 20px; opacity: 0.5; }
     }
 
     .task-card {
-      background: var(--bg-surface-2);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: var(--spacing-lg);
-      cursor: move;
-      transition: all var(--transition-base);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: grab;
+      transition: all var(--transition-fast);
+      box-shadow: var(--shadow-xs);
 
       &:hover {
-        border-color: var(--primary);
-        box-shadow: var(--shadow-sm);
+        box-shadow: var(--shadow-md);
+        border-color: var(--text-tertiary);
       }
 
-      .task-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        margin-bottom: var(--spacing-sm);
-
-        h4 {
-          margin: 0;
-          font-size: 14px;
-          font-weight: 600;
-          color: var(--text-primary);
-          flex: 1;
-        }
-
-        .priority-badge {
-          padding: var(--spacing-xs) var(--spacing-sm);
-          border-radius: var(--radius-sm);
-          font-size: 10px;
-          font-weight: 600;
-          text-transform: uppercase;
-
-          &.priority-low {
-            background: var(--primary-light);
-            color: var(--primary-dark);
-          }
-
-          &.priority-medium {
-            background: var(--warning-light);
-            color: #856404;
-          }
-
-          &.priority-high {
-            background: var(--danger-light);
-            color: var(--danger);
-          }
-        }
-      }
-
-      .task-description {
-        margin: 0 0 var(--spacing-md) 0;
-        font-size: 13px;
-        color: var(--text-secondary);
-        line-height: 1.5;
-      }
-
-      .task-meta {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: var(--spacing-md);
-        font-size: 12px;
-        color: var(--text-secondary);
-
-        .assignee, .due-date {
-          display: flex;
-          align-items: center;
-          gap: var(--spacing-xs);
-
-          .material-icons {
-            font-size: 14px;
-          }
-        }
-      }
-
-      .task-progress {
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-sm);
-
-        .progress-bar-small {
-          flex: 1;
-          height: 6px;
-          background: var(--border);
-          border-radius: var(--radius-sm);
-          overflow: hidden;
-
-          .progress-fill {
-            height: 100%;
-            background: var(--success);
-          }
-        }
-
-        .progress-text {
-          font-size: 12px;
-          font-weight: 600;
-          color: var(--text-secondary);
-          min-width: 35px;
-        }
-      }
+      &:active { cursor: grabbing; }
     }
 
+    .tc-prio-strip {
+      height: 3px;
+      &.strip-high   { background: var(--danger); }
+      &.strip-medium { background: var(--warning); }
+      &.strip-low    { background: var(--success); }
+    }
+
+    .tc-body { padding: var(--spacing-md); }
+
+    .tc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-sm);
+
+      h4 { margin: 0; font-size: 13px; font-weight: 700; flex: 1; line-height: 1.4; }
+    }
+
+    .prio-tag {
+      padding: 2px 6px;
+      border-radius: var(--radius-full);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+
+      &.prio-high   { background: var(--danger-light);  color: var(--danger); }
+      &.prio-medium { background: var(--warning-light); color: var(--warning); }
+      &.prio-low    { background: var(--success-light); color: var(--success); }
+    }
+
+    .tc-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 0 0 var(--spacing-md) 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tc-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-sm);
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tc-assignee {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .a-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tc-date {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-tertiary);
+
+      svg { width: 11px; height: 11px; }
+    }
+
+    .tc-progress {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .tcp-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--border);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .tcp-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: var(--radius-full);
+    }
+
+    .tc-progress span {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      min-width: 28px;
+      text-align: right;
+    }
+
+    /* CDK drag-drop */
     .cdk-drag-preview {
-      opacity: 0.8;
-      box-shadow: var(--shadow-lg);
+      opacity: 0.92;
+      box-shadow: var(--shadow-xl);
+      border-radius: var(--radius-lg);
     }
 
     .cdk-drag-animating {
       transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
     }
 
-    .task-list.cdk-drop-list-dragging .task-card:not(.cdk-drag-placeholder) {
+    .task-drop-zone.cdk-drop-list-dragging .task-card:not(.cdk-drag-placeholder) {
       transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
     }
 
-    .empty-column {
-      padding: var(--spacing-3xl) var(--spacing-xl);
-      text-align: center;
-      color: var(--text-tertiary);
-      font-size: 14px;
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .not-found {
-      text-align: center;
-      padding: var(--spacing-3xl) var(--spacing-xl);
-
-      h2 {
-        color: var(--text-primary);
-        margin-bottom: var(--spacing-xl);
-      }
-    }
+    .cdk-drag-placeholder { opacity: 0.3; }
   `]
 })
 export class ProjectDetailComponent implements OnInit {

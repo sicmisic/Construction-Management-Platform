@@ -1,75 +1,111 @@
-<div class="auth-container">
-  <div class="auth-card">
-    <div class="auth-header">
-      <div class="logo">
-        <div class="logo-mark">
-          <svg width="38" height="38" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
-            <rect width="256" height="256" rx="48" fill="#0B1220"/>
+<div class="auth-layout">
+  <!-- Left panel — brand / visuals -->
+  <div class="auth-panel" aria-hidden="true">
+    <div class="panel-content">
+      <div class="logo-lockup">
+        <svg width="48" height="48" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+          <rect width="256" height="256" rx="52" fill="#F97316"/>
+          <rect x="58" y="58" width="36" height="122" rx="6" fill="white" opacity="0.9"/>
+          <rect x="110" y="38" width="56" height="142" rx="6" fill="white"/>
+          <rect x="182" y="74" width="32" height="106" rx="6" fill="white" opacity="0.9"/>
+          <rect x="52" y="182" width="150" height="12" rx="4" fill="white" opacity="0.45"/>
+        </svg>
+        <span class="panel-brand">Struct<span>YRA</span></span>
+      </div>
 
-            <rect x="60" y="60" width="35" height="120" fill="#1976D2"/>
-            <rect x="100" y="40" width="55" height="140" fill="#1E88E5"/>
-            <rect x="160" y="75" width="30" height="105" fill="#1976D2"/>
+      <div class="panel-headline">
+        <h1>Build smarter,<br>deliver faster.</h1>
+        <p>The construction management platform trusted by project teams to keep every build on track, on time, and on budget.</p>
+      </div>
 
-            <g fill="#FFFFFF" opacity="0.25">
-              <rect x="70" y="80" width="8" height="10"/>
-              <rect x="70" y="105" width="8" height="10"/>
-              <rect x="120" y="60" width="10" height="12"/>
-              <rect x="120" y="90" width="10" height="12"/>
-              <rect x="168" y="95" width="8" height="10"/>
-            </g>
-
-            <rect x="55" y="180" width="145" height="10" fill="#125AA3"/>
-          </svg>
+      <div class="panel-stats">
+        <div class="ps-item">
+          <div class="ps-value">2,400+</div>
+          <div class="ps-label">Active projects</div>
         </div>
-
-        <div class="logo-text">
-          <span class="brand-name">
-            Struct<span class="accent">YRA</span>
-          </span>
+        <div class="ps-divider"></div>
+        <div class="ps-item">
+          <div class="ps-value">98%</div>
+          <div class="ps-label">On-time delivery</div>
+        </div>
+        <div class="ps-divider"></div>
+        <div class="ps-item">
+          <div class="ps-value">$4.2B</div>
+          <div class="ps-label">Budget managed</div>
         </div>
       </div>
-      <p class="subtitle">Sign in to your account</p>
     </div>
 
-    <form (ngSubmit)="onSubmit()" class="auth-form">
-      <div *ngIf="error" class="error-message">
+    <!-- Background pattern -->
+    <div class="panel-grid" aria-hidden="true"></div>
+  </div>
+
+  <!-- Right panel — form -->
+  <div class="auth-form-area">
+    <div class="auth-card">
+      <div class="auth-top">
+        <h2>Welcome back</h2>
+        <p>Sign in to your Structyra account</p>
+      </div>
+
+      <div *ngIf="error" class="error-banner" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
         {{ error }}
       </div>
 
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          [(ngModel)]="email"
-          name="email"
-          required
-          placeholder="user@email.com"
-          autocomplete="email"
-        />
+      <form (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            placeholder="you@company.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            [(ngModel)]="password"
+            name="password"
+            required
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="loading">
+          <span *ngIf="!loading">Sign in</span>
+          <span *ngIf="loading" class="btn-loading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            Signing in...
+          </span>
+        </button>
+      </form>
+
+      <div class="demo-hint">
+        <span class="hint-label">Demo credentials</span>
+        <div class="hint-rows">
+          <code>admin&#64;structyra.com</code>
+          <code>password: demo123</code>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          [(ngModel)]="password"
-          name="password"
-          required
-          placeholder="Enter your password"
-          autocomplete="current-password"
-        />
+      <div class="auth-footer">
+        <p>New to Structyra? <a routerLink="/register">Create account</a></p>
       </div>
-
-      <button type="submit" class="btn-primary" [disabled]="loading">
-        <span *ngIf="!loading">Sign In</span>
-        <span *ngIf="loading">Signing in...</span>
-      </button>
-    </form>
-
-    <div class="auth-footer">
-      <p>Don't have an account? <a routerLink="/register">Register</a></p>
     </div>
   </div>
 </div>

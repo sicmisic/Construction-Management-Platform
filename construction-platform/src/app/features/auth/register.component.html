@@ -1,94 +1,116 @@
-<div class="auth-container">
-  <div class="auth-card">
-    <div class="auth-header">
-      <div class="logo">
-        <div class="logo-mark">
-          <svg width="38" height="38" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
-            <rect width="256" height="256" rx="48" fill="#0B1220"/>
+<div class="auth-layout">
+  <div class="auth-panel" aria-hidden="true">
+    <div class="panel-content">
+      <div class="logo-lockup">
+        <svg width="48" height="48" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+          <rect width="256" height="256" rx="52" fill="#F97316"/>
+          <rect x="58" y="58" width="36" height="122" rx="6" fill="white" opacity="0.9"/>
+          <rect x="110" y="38" width="56" height="142" rx="6" fill="white"/>
+          <rect x="182" y="74" width="32" height="106" rx="6" fill="white" opacity="0.9"/>
+          <rect x="52" y="182" width="150" height="12" rx="4" fill="white" opacity="0.45"/>
+        </svg>
+        <span class="panel-brand">Struct<span>YRA</span></span>
+      </div>
 
-            <rect x="60" y="60" width="35" height="120" fill="#1976D2"/>
-            <rect x="100" y="40" width="55" height="140" fill="#1E88E5"/>
-            <rect x="160" y="75" width="30" height="105" fill="#1976D2"/>
+      <div class="panel-headline">
+        <h1>Join the future<br>of construction.</h1>
+        <p>Set up your workspace in minutes and start managing projects with confidence from day one.</p>
+      </div>
 
-            <g fill="#FFFFFF" opacity="0.25">
-              <rect x="70" y="80" width="8" height="10"/>
-              <rect x="70" y="105" width="8" height="10"/>
-              <rect x="120" y="60" width="10" height="12"/>
-              <rect x="120" y="90" width="10" height="12"/>
-              <rect x="168" y="95" width="8" height="10"/>
-            </g>
-
-            <rect x="55" y="180" width="145" height="10" fill="#125AA3"/>
-          </svg>
+      <div class="panel-features">
+        <div class="feat-item">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feat-title">Kanban task boards</div>
+            <div class="feat-desc">Drag-and-drop project tasks</div>
+          </div>
         </div>
-
-        <div class="logo-text">
-          <span class="brand-name">
-            Struct<span class="accent">YRA</span>
-          </span>
+        <div class="feat-item">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 20V10M12 20V4M6 20v-6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feat-title">Real-time analytics</div>
+            <div class="feat-desc">Budget & timeline insights</div>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+          </div>
+          <div>
+            <div class="feat-title">Resource management</div>
+            <div class="feat-desc">Workers, machines, vehicles</div>
+          </div>
         </div>
       </div>
-      <p class="subtitle">Create your account</p>
     </div>
+    <div class="panel-grid" aria-hidden="true"></div>
+  </div>
 
-    <form (ngSubmit)="onSubmit()" class="auth-form">
-      <div *ngIf="error" class="error-message">
+  <div class="auth-form-area">
+    <div class="auth-card">
+      <div class="auth-top">
+        <h2>Create your account</h2>
+        <p>Get started with Structyra for free</p>
+      </div>
+
+      <div *ngIf="error" class="error-banner" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
         {{ error }}
       </div>
 
-      <div class="form-group">
-        <label for="name">Full Name</label>
-        <input
-          type="text"
-          id="name"
-          [(ngModel)]="name"
-          name="name"
-          required
-          placeholder="John Doe"
-        />
+      <form (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input type="text" id="name" [(ngModel)]="name" name="name" required placeholder="Jane Smith" autocomplete="name"/>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Work email</label>
+          <input type="email" id="email" [(ngModel)]="email" name="email" required placeholder="you@company.com" autocomplete="email"/>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" [(ngModel)]="password" name="password" required placeholder="Create a strong password" autocomplete="new-password"/>
+        </div>
+
+        <div class="form-group">
+          <label for="role">Your role</label>
+          <select id="role" [(ngModel)]="role" name="role" required>
+            <option value="engineer">Engineer</option>
+            <option value="project_manager">Project Manager</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="loading">
+          <span *ngIf="!loading">Create account</span>
+          <span *ngIf="loading" class="btn-loading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            Creating account...
+          </span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Already have an account? <a routerLink="/login">Sign in</a></p>
       </div>
-
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          [(ngModel)]="email"
-          name="email"
-          required
-          placeholder="you@example.com"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          [(ngModel)]="password"
-          name="password"
-          required
-          placeholder="Create a password"
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="role">Role</label>
-        <select id="role" [(ngModel)]="role" name="role" required>
-          <option value="engineer">Engineer</option>
-          <option value="project_manager">Project Manager</option>
-          <option value="admin">Admin</option>
-        </select>
-      </div>
-
-      <button type="submit" class="btn-primary" [disabled]="loading">
-        <span *ngIf="!loading">Create Account</span>
-        <span *ngIf="loading">Creating...</span>
-      </button>
-    </form>
-
-    <div class="auth-footer">
-      <p>Already have an account? <a routerLink="/login">Sign in</a></p>
     </div>
   </div>
 </div>

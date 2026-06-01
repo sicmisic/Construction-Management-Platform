@@ -1,46 +1,55 @@
-<nav class="navbar">
+<header class="navbar" role="banner">
   <div class="search-container">
-    <div class="search-icon">
-      <svg class="search-icon-svg" viewBox="0 0 24 24">
-        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
-        <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2"/>
-      </svg>
-    </div>
-
+    <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M21 21l-4.35-4.35"/>
+    </svg>
     <input
-      type="text"
+      type="search"
       placeholder="Search projects, tasks, resources..."
       [(ngModel)]="searchQuery"
       (input)="onSearch()"
       class="search-input"
+      aria-label="Search"
     />
   </div>
 
   <div class="navbar-actions">
-    <div class="notification-container">
-      <button class="icon-btn" (click)="toggleNotifications()">
-        <svg class="icon-svg" viewBox="0 0 24 24">
-          <path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2z" fill="currentColor"/>
-          <path d="M18 16V11a6 6 0 10-12 0v5l-2 2v1h16v-1l-2-2z"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"/>
-        </svg>
+    <div class="time-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 3"/>
+      </svg>
+      <span>{{ currentTime }}</span>
+    </div>
 
-        <span *ngIf="unreadCount > 0" class="badge">{{ unreadCount }}</span>
+    <div class="notification-container">
+      <button class="icon-btn" (click)="toggleNotifications()" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 01-3.46 0"/>
+        </svg>
+        <span *ngIf="unreadCount > 0" class="notif-badge">{{ unreadCount > 9 ? '9+' : unreadCount }}</span>
       </button>
 
-      <div *ngIf="showNotifications" class="notifications-panel">
+      <div *ngIf="showNotifications" class="notifications-panel" role="dialog" aria-label="Notifications panel">
         <div class="panel-header">
-          <h3>Notifications</h3>
+          <div class="panel-title">
+            <h3>Notifications</h3>
+            <span *ngIf="unreadCount > 0" class="unread-chip">{{ unreadCount }} new</span>
+          </div>
           <button *ngIf="unreadCount > 0" (click)="markAllRead()" class="mark-read-btn">
             Mark all read
           </button>
         </div>
 
         <div class="notifications-list">
-          <div *ngIf="notifications.length === 0" class="empty-state">
-            No notifications
+          <div *ngIf="notifications.length === 0" class="notif-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 01-3.46 0"/>
+            </svg>
+            <p>All caught up!</p>
           </div>
 
           <div
@@ -48,10 +57,10 @@
             class="notification-item"
             [class.unread]="!notification.read"
             (click)="markAsRead(notification)"
+            role="button"
+            tabindex="0"
           >
-            <span class="notification-icon" [class]="'type-' + notification.type">
-              {{ getNotificationIcon(notification.type) }}
-            </span>
+            <div class="notif-dot" [class]="'dot-' + notification.type"></div>
             <div class="notification-content">
               <p class="notification-message">{{ notification.message }}</p>
               <span class="notification-time">{{ formatTime(notification.timestamp) }}</span>
@@ -60,13 +69,5 @@
         </div>
       </div>
     </div>
-
-    <div class="current-time">
-      <svg class="icon-svg" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/>
-        <path d="M12 7v6l4 2" stroke="currentColor" stroke-width="2"/>
-      </svg>
-      <span class="time-text">{{ currentTime }}</span>
-    </div>
   </div>
-</nav>
+</header>

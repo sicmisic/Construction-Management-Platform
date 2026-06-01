@@ -6,16 +6,19 @@
 
 .content-area {
   flex: 1;
-  margin-left: 240px;
+  margin-left: 256px;
   display: flex;
   flex-direction: column;
   transition: margin-left var(--transition-base);
+  min-width: 0;
+
+  &.sidebar-collapsed {
+    margin-left: 68px;
+  }
 }
 
 .main-content {
   flex: 1;
   padding: var(--spacing-2xl);
   overflow-y: auto;
-  max-width: 1440px;
-  width: 100%;
 }

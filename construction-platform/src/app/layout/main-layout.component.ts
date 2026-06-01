@@ -13,6 +13,8 @@ import { RealtimeSimulationService } from '../core/services/realtime-simulation.
   styleUrls: ['./main-layout.component.scss']
 })
 export class MainLayoutComponent implements OnInit {
+  sidebarCollapsed = false;
+
   constructor(private realtimeService: RealtimeSimulationService) {}
 
   ngOnInit(): void {

@@ -13,15 +13,17 @@ import { Resource } from '../../core/models/resource.model';
       <div class="page-header">
         <div>
           <h1>Resources</h1>
-          <p class="subtitle">Manage workers, machines, and vehicles</p>
+          <p class="subtitle">{{ filteredResources.length }} resource{{ filteredResources.length !== 1 ? 's' : '' }}</p>
         </div>
         <button class="btn-primary" (click)="showCreateModal = true">
-          <span class="material-icons">add</span>
-          Create Resource
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Resource
         </button>
       </div>
 
-      <div class="filters">
+      <div class="toolbar">
         <select [(ngModel)]="typeFilter" (change)="applyFilters()" class="filter-select">
           <option value="">All Types</option>
           <option value="worker">Workers</option>
@@ -36,32 +38,62 @@ import { Resource } from '../../core/models/resource.model';
         </select>
       </div>
 
+      <div *ngIf="filteredResources.length === 0" class="empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <h3>No resources found</h3>
+        <p>Add workers, machines, or vehicles to manage your resources</p>
+      </div>
+
       <div class="resources-grid">
         <div *ngFor="let resource of filteredResources" class="resource-card">
-          <div class="resource-icon">
-            <span class="material-icons">{{ getIconName(resource.type) }}</span>
-          </div>
-          <div class="resource-info">
-            <h3>{{ resource.name }}</h3>
-            <p class="resource-type">{{ formatType(resource.type) }}</p>
-            <p class="resource-specs" *ngIf="resource.specifications">{{ resource.specifications }}</p>
-
-            <div class="resource-status">
-              <span class="status-badge" [ngClass]="'status-' + resource.availability">
-                {{ formatAvailability(resource.availability) }}
-              </span>
-              <span *ngIf="resource.assignedProjectName" class="project-assign">
-                <span class="material-icons">construction</span>
-                {{ resource.assignedProjectName }}
-              </span>
+          <div class="rc-header">
+            <div class="rc-icon" [ngClass]="'icon-' + resource.type">
+              <svg *ngIf="resource.type === 'worker'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+              <svg *ngIf="resource.type === 'machine'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M12 6V2H8"/><path d="M4 6a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2z"/>
+                <circle cx="12" cy="13" r="3"/>
+              </svg>
+              <svg *ngIf="resource.type === 'vehicle'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v4h-7z"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+            </div>
+            <div class="rc-avail" [ngClass]="'avail-' + resource.availability">
+              {{ formatAvailability(resource.availability) }}
             </div>
           </div>
-          <div class="resource-actions">
-            <button class="btn-icon btn-edit" (click)="editResource(resource)" title="Edit">
-              <span class="material-icons">edit</span>
+
+          <div class="rc-body">
+            <h3>{{ resource.name }}</h3>
+            <div class="rc-type">{{ formatType(resource.type) }}</div>
+            <p *ngIf="resource.specifications" class="rc-specs">{{ resource.specifications }}</p>
+
+            <div *ngIf="resource.assignedProjectName" class="rc-project">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M2 7h20M5 7V5a2 2 0 012-2h10a2 2 0 012 2v2"/>
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+              </svg>
+              {{ resource.assignedProjectName }}
+            </div>
+          </div>
+
+          <div class="rc-actions">
+            <button class="btn-icon btn-edit" (click)="editResource(resource)" title="Edit resource">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
             </button>
-            <button class="btn-icon btn-delete" (click)="deleteResource(resource)" title="Delete">
-              <span class="material-icons">delete</span>
+            <button class="btn-icon btn-delete" (click)="deleteResource(resource)" title="Delete resource">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+              </svg>
             </button>
           </div>
         </div>
@@ -133,13 +165,18 @@ import { Resource } from '../../core/models/resource.model';
     </div>
   `,
   styles: [`
-    .resources-page {
-      padding: 0;
+    .resources-page { padding: 0; }
+
+    .toolbar {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-2xl);
+      flex-wrap: wrap;
     }
 
     .resources-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: var(--spacing-xl);
     }
 
@@ -147,126 +184,105 @@ import { Resource } from '../../core/models/resource.model';
       position: relative;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      padding: var(--spacing-xl);
-      border-radius: var(--radius-lg);
-      display: flex;
-      gap: var(--spacing-lg);
-      transition: box-shadow var(--transition-base);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+      transition: box-shadow var(--transition-fast), transform var(--transition-fast);
 
       &:hover {
         box-shadow: var(--shadow-md);
-      }
-
-      .resource-icon {
-        width: 56px;
-        height: 56px;
-        background: var(--primary);
-        border-radius: var(--radius-md);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-
-        .material-icons {
-          font-size: 28px;
-          color: white;
-        }
-      }
-
-      .resource-info {
-        flex: 1;
-
-        h3 {
-          margin: 0 0 var(--spacing-xs) 0;
-          font-size: 16px;
-          font-weight: 600;
-          color: var(--text-primary);
-        }
-
-        .resource-type {
-          margin: 0 0 var(--spacing-sm) 0;
-          font-size: 12px;
-          color: var(--text-tertiary);
-          text-transform: uppercase;
-          font-weight: 600;
-        }
-
-        .resource-specs {
-          margin: 0 0 var(--spacing-md) 0;
-          font-size: 14px;
-          color: var(--text-secondary);
-        }
-
-        .resource-status {
-          display: flex;
-          flex-wrap: wrap;
-          gap: var(--spacing-sm);
-          align-items: center;
-
-          .status-badge {
-            &.status-available {
-              background: var(--success-light);
-              color: var(--success);
-            }
-
-            &.status-busy {
-              background: var(--warning-light);
-              color: #856404;
-            }
-
-            &.status-maintenance {
-              background: var(--danger-light);
-              color: var(--danger);
-            }
-          }
-
-          .project-assign {
-            font-size: 12px;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-
-            .material-icons {
-              font-size: 14px;
-            }
-          }
-        }
-      }
-
-      .resource-actions {
-        position: absolute;
-        top: var(--spacing-md);
-        right: var(--spacing-md);
-        display: flex;
-        gap: var(--spacing-sm);
-        opacity: 0;
-        transition: opacity var(--transition-base);
-
-        .btn-icon {
-          background: var(--bg-surface);
-          color: var(--text-primary);
-
-          &.btn-edit:hover {
-            background: var(--primary);
-            color: white;
-          }
-
-          &.btn-delete:hover {
-            background: var(--danger);
-            color: white;
-          }
-
-          .material-icons {
-            font-size: 18px;
-          }
-        }
-      }
-
-      &:hover .resource-actions {
-        opacity: 1;
+        transform: translateY(-2px);
       }
     }
+
+    .rc-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-md);
+    }
+
+    .rc-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      svg { width: 26px; height: 26px; }
+
+      &.icon-worker  { background: #DBEAFE; color: #1D4ED8; }
+      &.icon-machine { background: var(--warning-light); color: var(--warning); }
+      &.icon-vehicle { background: var(--success-light); color: var(--success); }
+    }
+
+    .rc-avail {
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+
+      &.avail-available  { background: var(--success-light); color: var(--success); }
+      &.avail-busy       { background: var(--warning-light); color: var(--warning); }
+      &.avail-maintenance{ background: var(--danger-light);  color: var(--danger);  }
+    }
+
+    .rc-body {
+      padding: 0 var(--spacing-xl) var(--spacing-xl);
+
+      h3 { margin: 0 0 4px 0; font-size: 16px; font-weight: 700; }
+    }
+
+    .rc-type {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-tertiary);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .rc-specs {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin: 0 0 var(--spacing-md) 0;
+    }
+
+    .rc-project {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-surface-2);
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+
+      svg { width: 13px; height: 13px; flex-shrink: 0; color: var(--text-tertiary); }
+    }
+
+    .rc-actions {
+      position: absolute;
+      top: var(--spacing-md);
+      right: var(--spacing-md);
+      display: flex;
+      gap: var(--spacing-sm);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+
+      .btn-icon {
+        width: 30px;
+        height: 30px;
+        svg { width: 13px; height: 13px; }
+      }
+    }
+
+    .resource-card:hover .rc-actions { opacity: 1; }
   `]
 })
 export class ResourcesComponent implements OnInit {

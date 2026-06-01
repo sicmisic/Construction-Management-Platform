@@ -12,46 +12,76 @@ import { Task } from '../../core/models/task.model';
     <div class="tasks-page">
       <div class="page-header">
         <div>
-          <h1>All Tasks</h1>
-          <p class="subtitle">Manage tasks across all projects</p>
+          <h1>Tasks</h1>
+          <p class="subtitle">{{ filteredTasks.length }} task{{ filteredTasks.length !== 1 ? 's' : '' }}</p>
         </div>
         <button class="btn-primary" (click)="showCreateModal = true">
-          <span class="material-icons">add</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
           Create Task
         </button>
       </div>
 
-      <div class="filters">
-        <input
-          type="text"
-          [(ngModel)]="searchQuery"
-          (input)="applyFilters()"
-          placeholder="Search tasks..."
-          class="search-input"
-        />
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="search" [(ngModel)]="searchQuery" (input)="applyFilters()" placeholder="Search tasks..." class="search-input" aria-label="Search tasks"/>
+        </div>
         <select [(ngModel)]="statusFilter" (change)="applyFilters()" class="filter-select">
           <option value="">All Statuses</option>
           <option value="todo">To Do</option>
           <option value="in_progress">In Progress</option>
-          <option value="review">Review</option>
+          <option value="review">In Review</option>
           <option value="done">Done</option>
         </select>
       </div>
 
+      <div *ngIf="filteredTasks.length === 0" class="empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+          </svg>
+        </div>
+        <h3>No tasks found</h3>
+        <p>Create your first task to get started</p>
+      </div>
+
       <div class="tasks-list">
         <div *ngFor="let task of filteredTasks" class="task-item">
+          <div class="task-priority-bar" [ngClass]="'prio-' + task.priority"></div>
           <div class="task-main">
-            <h3>{{ task.title }}</h3>
-            <p>{{ task.description }}</p>
+            <div class="task-header-row">
+              <h3>{{ task.title }}</h3>
+              <div class="task-badges">
+                <span class="badge" [ngClass]="'status-' + task.status">{{ formatStatus(task.status) }}</span>
+                <span class="priority-chip" [ngClass]="'prio-chip-' + task.priority">
+                  {{ task.priority }}
+                </span>
+              </div>
+            </div>
+            <p class="task-desc">{{ task.description }}</p>
           </div>
-          <div class="task-meta">
-            <span class="badge" [ngClass]="'status-' + task.status">{{ formatStatus(task.status) }}</span>
-            <span class="badge priority-{{ task.priority }}">{{ task.priority }}</span>
-            <span class="assignee">{{ task.assignedToName }}</span>
+          <div class="task-footer">
+            <div class="task-assignee">
+              <div class="assignee-avatar">{{ task.assignedToName ? task.assignedToName.charAt(0) : '?' }}</div>
+              <span>{{ task.assignedToName || 'Unassigned' }}</span>
+            </div>
+            <div class="task-due" *ngIf="task.dueDate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>
+              </svg>
+              {{ formatDate(task.dueDate) }}
+            </div>
           </div>
           <div class="task-actions">
-            <button class="btn-icon btn-delete" (click)="deleteTask(task)" title="Delete">
-              <span class="material-icons">delete</span>
+            <button class="btn-icon btn-delete" (click)="deleteTask(task)" title="Delete task">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+                <path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
+              </svg>
             </button>
           </div>
         </div>
@@ -143,126 +173,172 @@ import { Task } from '../../core/models/task.model';
     </div>
   `,
   styles: [`
-    .tasks-page {
-      padding: 0;
+    .tasks-page { padding: 0; }
+
+    .toolbar {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-2xl);
+      flex-wrap: wrap;
+      align-items: center;
     }
 
-    .filters {
-      .search-input {
-        flex: 1;
-      }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
     }
+
+    .search-ico {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .search-input { width: 100%; padding: 9px 12px 9px 36px; }
 
     .tasks-list {
       display: flex;
       flex-direction: column;
-      gap: var(--spacing-lg);
+      gap: var(--spacing-md);
     }
 
     .task-item {
       position: relative;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      padding: var(--spacing-xl);
-      border-radius: var(--radius-lg);
-      transition: box-shadow var(--transition-base);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+      transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+      display: flex;
+      flex-direction: column;
 
       &:hover {
         box-shadow: var(--shadow-md);
+        transform: translateY(-1px);
       }
+    }
 
-      .task-main {
-        margin-bottom: var(--spacing-lg);
+    .task-priority-bar {
+      height: 3px;
+      width: 100%;
+      flex-shrink: 0;
 
-        h3 {
-          margin: 0 0 var(--spacing-sm) 0;
-          font-size: 16px;
-          font-weight: 600;
-          color: var(--text-primary);
-        }
+      &.prio-high   { background: var(--danger); }
+      &.prio-medium { background: var(--warning); }
+      &.prio-low    { background: var(--success); }
+    }
 
-        p {
-          margin: 0;
-          color: var(--text-secondary);
-          font-size: 14px;
-        }
-      }
+    .task-main {
+      padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-md);
+      flex: 1;
+    }
 
-      .task-meta {
-        display: flex;
-        gap: var(--spacing-md);
-        flex-wrap: wrap;
+    .task-header-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-sm);
+      flex-wrap: wrap;
+    }
 
-        .badge {
-          &.status-todo {
-            background: var(--primary-light);
-            color: var(--primary-dark);
-          }
+    .task-header-row h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      flex: 1;
+      min-width: 0;
+    }
 
-          &.status-in_progress {
-            background: var(--warning-light);
-            color: #856404;
-          }
+    .task-badges {
+      display: flex;
+      gap: var(--spacing-sm);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
 
-          &.status-review {
-            background: var(--info-light);
-            color: var(--info);
-          }
+    .task-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
 
-          &.status-done {
-            background: var(--success-light);
-            color: var(--success);
-          }
+    .task-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-md) var(--spacing-xl);
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-surface-2);
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
 
-          &.priority-low {
-            background: var(--bg-surface-2);
-            color: var(--text-secondary);
-          }
+    .task-assignee {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
 
-          &.priority-medium {
-            background: var(--warning-light);
-            color: #856404;
-          }
+    .assignee-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-          &.priority-high {
-            background: var(--danger-light);
-            color: var(--danger);
-          }
-        }
+    .task-due {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-weight: 500;
 
-        .assignee {
-          color: var(--text-secondary);
-          font-size: 14px;
-        }
-      }
+      svg { width: 13px; height: 13px; }
+    }
 
-      .task-actions {
-        position: absolute;
-        top: var(--spacing-md);
-        right: var(--spacing-md);
-        display: flex;
-        gap: var(--spacing-sm);
-        opacity: 0;
-        transition: opacity var(--transition-base);
+    .task-actions {
+      position: absolute;
+      top: var(--spacing-md);
+      right: var(--spacing-md);
+      display: flex;
+      gap: var(--spacing-sm);
+      opacity: 0;
+      transition: opacity var(--transition-base);
 
-        .btn-icon {
-          background: var(--bg-surface);
-          color: var(--text-primary);
+      .btn-icon svg { width: 14px; height: 14px; }
+    }
 
-          &.btn-delete:hover {
-            background: var(--danger);
-            color: white;
-          }
+    .task-item:hover .task-actions { opacity: 1; }
 
-          .material-icons {
-            font-size: 18px;
-          }
-        }
-      }
+    .priority-chip {
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
 
-      &:hover .task-actions {
-        opacity: 1;
-      }
+      &.prio-chip-high   { background: var(--danger-light);  color: var(--danger); }
+      &.prio-chip-medium { background: var(--warning-light); color: var(--warning); }
+      &.prio-chip-low    { background: var(--success-light); color: var(--success); }
     }
   `]
 })
@@ -363,5 +439,9 @@ export class TasksComponent implements OnInit {
 
   formatStatus(status: string): string {
     return status.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  }
+
+  formatDate(date: Date): string {
+    return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 }

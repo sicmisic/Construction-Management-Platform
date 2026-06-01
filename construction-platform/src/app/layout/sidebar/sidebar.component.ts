@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
@@ -13,6 +13,7 @@ import { AuthService } from '../../core/services/auth.service';
 export class SidebarComponent {
   collapsed = false;
   currentUser: any;
+  @Output() collapsedChange = new EventEmitter<boolean>();
 
   constructor(
     private authService: AuthService,
@@ -23,6 +24,7 @@ export class SidebarComponent {
 
   toggleSidebar(): void {
     this.collapsed = !this.collapsed;
+    this.collapsedChange.emit(this.collapsed);
   }
 
   formatRole(role: string): string {

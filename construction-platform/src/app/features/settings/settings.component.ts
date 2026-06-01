@@ -9,279 +9,353 @@ import { AuthService } from '../../core/services/auth.service';
   imports: [CommonModule, FormsModule],
   template: `
     <div class="settings-page">
-      <h1>Settings</h1>
-      <p class="subtitle">Manage your account and preferences</p>
+      <div class="page-header">
+        <div>
+          <h1>Settings</h1>
+          <p class="subtitle">Manage your account and preferences</p>
+        </div>
+      </div>
 
-      <div class="settings-grid">
+      <div class="settings-layout">
+
+        <!-- Profile Card -->
         <div class="settings-card">
-          <h2>Profile Information</h2>
-          <div class="form-group">
-            <label>Name</label>
-            <input type="text" [value]="currentUser?.name" disabled />
+          <div class="sc-header">
+            <h2>Profile</h2>
+            <span class="sc-badge">Demo</span>
           </div>
-          <div class="form-group">
-            <label>Email</label>
-            <input type="email" [value]="currentUser?.email" disabled />
+          <div class="sc-body">
+            <div class="profile-avatar-row">
+              <div class="profile-avatar">{{ currentUser?.name?.charAt(0)?.toUpperCase() }}</div>
+              <div>
+                <div class="profile-name">{{ currentUser?.name }}</div>
+                <div class="profile-role">{{ formatRole(currentUser?.role || '') }}</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" [value]="currentUser?.name" disabled/>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" [value]="currentUser?.email" disabled/>
+            </div>
+            <div class="form-group">
+              <label>Role</label>
+              <input type="text" [value]="formatRole(currentUser?.role || '')" disabled/>
+            </div>
+
+            <div class="info-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              Profile editing is disabled in demo mode.
+            </div>
           </div>
-          <div class="form-group">
-            <label>Role</label>
-            <input type="text" [value]="formatRole(currentUser?.role || '')" disabled />
-          </div>
-          <p class="note">
-            <span class="material-icons">info</span>
-            This is a demo. Profile editing is not available.
-          </p>
         </div>
 
+        <!-- Preferences Card -->
         <div class="settings-card">
-          <h2>Preferences</h2>
-          <div class="preference-item">
-            <div class="preference-info">
-              <span class="material-icons">email</span>
-              <div>
+          <div class="sc-header">
+            <h2>Preferences</h2>
+          </div>
+          <div class="sc-body pref-body">
+            <div class="pref-item">
+              <div class="pref-icon icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div class="pref-text">
                 <h4>Email Notifications</h4>
                 <p>Receive email updates about your projects</p>
               </div>
+              <label class="toggle">
+                <input type="checkbox" [(ngModel)]="emailNotifications"/>
+                <span class="slider"></span>
+              </label>
             </div>
-            <label class="toggle">
-              <input type="checkbox" [(ngModel)]="emailNotifications" />
-              <span class="slider"></span>
-            </label>
-          </div>
 
-          <div class="preference-item">
-            <div class="preference-info">
-              <span class="material-icons">{{ darkMode ? 'dark_mode' : 'light_mode' }}</span>
-              <div>
+            <div class="pref-item">
+              <div class="pref-icon icon-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path *ngIf="!darkMode" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                  <g *ngIf="darkMode">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="pref-text">
                 <h4>Dark Mode</h4>
-                <p>Switch to dark theme</p>
+                <p>Switch between light and dark theme</p>
               </div>
+              <label class="toggle">
+                <input type="checkbox" [(ngModel)]="darkMode" (change)="toggleDarkMode()"/>
+                <span class="slider"></span>
+              </label>
             </div>
-            <label class="toggle">
-              <input type="checkbox" [(ngModel)]="darkMode" (change)="toggleDarkMode()" />
-              <span class="slider"></span>
-            </label>
-          </div>
 
-          <div class="preference-item">
-            <div class="preference-info">
-              <span class="material-icons">assessment</span>
-              <div>
+            <div class="pref-item">
+              <div class="pref-icon icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M18 20V10M12 20V4M6 20v-6"/>
+                </svg>
+              </div>
+              <div class="pref-text">
                 <h4>Weekly Reports</h4>
-                <p>Get weekly project summaries</p>
+                <p>Get weekly project performance summaries</p>
               </div>
+              <label class="toggle">
+                <input type="checkbox" [(ngModel)]="weeklyReports"/>
+                <span class="slider"></span>
+              </label>
             </div>
-            <label class="toggle">
-              <input type="checkbox" [(ngModel)]="weeklyReports" />
-              <span class="slider"></span>
-            </label>
           </div>
         </div>
 
-        <div class="settings-card danger-zone">
-          <h2>Danger Zone</h2>
-          <p>These actions cannot be undone</p>
-          <button class="btn-danger" (click)="showLogoutConfirm = true">
-            <span class="material-icons">logout</span>
-            Logout from Account
-          </button>
+        <!-- Danger Zone -->
+        <div class="settings-card danger-card">
+          <div class="sc-header">
+            <h2>Danger Zone</h2>
+          </div>
+          <div class="sc-body">
+            <p class="danger-desc">The following action will sign you out of your account.</p>
+            <button class="btn-danger" (click)="showLogoutConfirm = true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+              </svg>
+              Sign Out of Account
+            </button>
+          </div>
         </div>
+
       </div>
     </div>
 
     <div *ngIf="showLogoutConfirm" class="modal-overlay" (click)="showLogoutConfirm = false">
-      <div class="modal" (click)="$event.stopPropagation()">
-        <h2>Confirm Logout</h2>
-        <p>Are you sure you want to logout?</p>
+      <div class="modal modal-small" (click)="$event.stopPropagation()">
+        <h2>Sign out?</h2>
+        <p>You will be redirected to the login page.</p>
         <div class="modal-actions">
           <button class="btn-secondary" (click)="showLogoutConfirm = false">Cancel</button>
-          <button class="btn-danger" (click)="logout()">Logout</button>
+          <button class="btn-danger" (click)="logout()">Sign out</button>
         </div>
       </div>
     </div>
   `,
   styles: [`
-    .settings-page {
-      padding: 0;
+    .settings-page { padding: 0; }
 
-      h1 {
-        margin: 0 0 var(--spacing-sm) 0;
-        font-size: 28px;
-        font-weight: 600;
-        color: var(--text-primary);
+    .settings-layout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xl);
+      max-width: 720px;
+    }
+
+    .settings-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .sc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-xl) var(--spacing-2xl);
+      border-bottom: 1px solid var(--border);
+
+      h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    }
+
+    .sc-badge {
+      background: var(--warning-light);
+      color: var(--warning);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .sc-body {
+      padding: var(--spacing-2xl);
+    }
+
+    /* Profile */
+    .profile-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-2xl);
+      padding-bottom: var(--spacing-2xl);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      background: var(--primary);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .profile-role {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-lg);
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-tertiary);
       }
 
-      .subtitle {
-        margin: 0 0 var(--spacing-2xl) 0;
-        color: var(--text-secondary);
-      }
-
-      .settings-grid {
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-xl);
-        max-width: 800px;
-      }
-
-      .settings-card {
-        background: var(--bg-surface);
+      input {
+        width: 100%;
+        padding: 10px var(--spacing-md);
         border: 1px solid var(--border);
-        padding: var(--spacing-2xl);
-        border-radius: var(--radius-lg);
+        border-radius: var(--radius-md);
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--text-primary);
+        background: var(--bg-surface);
+        box-sizing: border-box;
+        outline: none;
 
-        h2 {
-          margin: 0 0 var(--spacing-xl) 0;
-          font-size: 18px;
-          font-weight: 600;
-          color: var(--text-primary);
-        }
-
-        .form-group {
-          margin-bottom: var(--spacing-lg);
-
-          label {
-            display: block;
-            margin-bottom: var(--spacing-sm);
-            color: var(--text-primary);
-            font-weight: 600;
-            font-size: 14px;
-          }
-
-          input {
-            width: 100%;
-            padding: var(--spacing-md);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            font-size: 14px;
-            box-sizing: border-box;
-            background: var(--bg-surface);
-            color: var(--text-primary);
-
-            &:disabled {
-              background: var(--bg-surface-2);
-              color: var(--text-secondary);
-            }
-          }
-        }
-
-        .note {
-          margin: var(--spacing-lg) 0 0 0;
-          padding: var(--spacing-md);
-          background: var(--warning-light);
-          border-radius: var(--radius-md);
-          color: #856404;
-          font-size: 14px;
-          display: flex;
-          align-items: center;
-          gap: var(--spacing-sm);
-
-          .material-icons {
-            font-size: 18px;
-          }
-        }
-
-        .preference-item {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: var(--spacing-lg) 0;
-          border-bottom: 1px solid var(--border);
-
-          &:last-child {
-            border-bottom: none;
-          }
-
-          .preference-info {
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-md);
-            flex: 1;
-
-            .material-icons {
-              font-size: 24px;
-              color: var(--text-secondary);
-            }
-
-            h4 {
-              margin: 0 0 var(--spacing-xs) 0;
-              font-size: 15px;
-              font-weight: 600;
-              color: var(--text-primary);
-            }
-
-            p {
-              margin: 0;
-              font-size: 13px;
-              color: var(--text-secondary);
-            }
-          }
-        }
-
-        &.danger-zone {
-          border: 1px solid var(--danger-light);
-
-          p {
-            color: var(--text-secondary);
-            margin-bottom: var(--spacing-lg);
-          }
-        }
-      }
-
-      .toggle {
-        position: relative;
-        display: inline-block;
-        width: 52px;
-        height: 28px;
-
-        input {
-          opacity: 0;
-          width: 0;
-          height: 0;
-        }
-
-        .slider {
-          position: absolute;
-          cursor: pointer;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background-color: var(--border);
-          transition: var(--transition-base);
-          border-radius: 28px;
-
-          &:before {
-            position: absolute;
-            content: "";
-            height: 20px;
-            width: 20px;
-            left: 4px;
-            bottom: 4px;
-            background-color: white;
-            transition: var(--transition-base);
-            border-radius: 50%;
-          }
-        }
-
-        input:checked + .slider {
-          background: var(--primary);
-        }
-
-        input:checked + .slider:before {
-          transform: translateX(24px);
-        }
-      }
-
-      .btn-danger {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--spacing-sm);
-
-        .material-icons {
-          font-size: 18px;
+        &:disabled {
+          background: var(--bg-surface-2);
+          color: var(--text-secondary);
+          cursor: not-allowed;
         }
       }
     }
+
+    .info-note {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      background: var(--info-light);
+      color: var(--info);
+      padding: var(--spacing-md) var(--spacing-lg);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: var(--spacing-lg);
+
+      svg { width: 16px; height: 16px; flex-shrink: 0; }
+    }
+
+    /* Preferences */
+    .pref-body { padding: 0 !important; }
+
+    .pref-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+      padding: var(--spacing-xl) var(--spacing-2xl);
+      border-bottom: 1px solid var(--border-light);
+      transition: background var(--transition-fast);
+
+      &:last-child { border-bottom: none; }
+      &:hover { background: var(--bg-surface-2); }
+    }
+
+    .pref-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      svg { width: 18px; height: 18px; }
+
+      &.icon-blue   { background: #DBEAFE; color: #1D4ED8; }
+      &.icon-violet { background: #EDE9FE; color: #7C3AED; }
+      &.icon-green  { background: var(--success-light); color: var(--success); }
+    }
+
+    .pref-text {
+      flex: 1;
+
+      h4 { margin: 0 0 3px 0; font-size: 14px; font-weight: 600; }
+      p  { margin: 0; font-size: 12px; color: var(--text-secondary); }
+    }
+
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+
+      input { opacity: 0; width: 0; height: 0; }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: var(--border);
+        transition: var(--transition-base);
+        border-radius: 26px;
+
+        &::before {
+          content: '';
+          position: absolute;
+          height: 18px;
+          width: 18px;
+          left: 4px;
+          bottom: 4px;
+          background: white;
+          transition: var(--transition-base);
+          border-radius: 50%;
+          box-shadow: var(--shadow-sm);
+        }
+      }
+
+      input:checked + .slider { background: var(--primary); }
+      input:checked + .slider::before { transform: translateX(22px); }
+    }
+
+    /* Danger zone */
+    .danger-card { border-color: #FECACA; }
+
+    .danger-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin: 0 0 var(--spacing-xl) 0;
+    }
+
+    .btn-danger svg { width: 16px; height: 16px; }
   `]
 })
 export class SettingsComponent {
